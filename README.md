@@ -5,7 +5,7 @@
 ---
 
 ## 🌐 Live Platform & Ecosystem
-- **CHARGALI SELECT:** Static B2B Trade Website (Single-page HTML/CSS/JS)
+- **CHARGALI SELECT:** Static B2B Trade Website (`chargali-select`)
 - **Chargali Legacy:** [https://chargali-legacy.blogspot.com/?m=1](https://chargali-legacy.blogspot.com/?m=1)
 
 ---
@@ -18,16 +18,20 @@
   - `RU` — Russian (Русский)
   - `AR` — Arabic (العربية) with full automatic **RTL (Right-to-Left)** layout mirroring
 - **Modern B2B Architecture:**
-  - Sticky glassmorphic navigation bar with responsive mobile drawer
+  - Sticky glassmorphic navigation bar with responsive mobile menu
   - Split B2B Hero section with product category overview (`01 / WINE`, `02 / BRANDY`, `03 / CHACHA`, `04 / SPIRITS`)
+  - Dedicated visual showcase cards for Georgian Premium Wine, Selected Georgian Spirits, and Distribution Partnerships
   - Structured sections for Positioning, Curated Portfolio, International Buyers & Georgian Producers network, Cooperation Models, Target Regions, and Chargali Legacy Vision
 - **Direct B2B Enquiry Form:** Pre-formats subject lines and inquiry details (Name, Company, Business Email, Country/Region, Area of Interest, Message) directly into an email client (`chargalilegacy@gmail.com`).
 - **Zero-Dependency Static Build:** Pure semantic HTML5, modern CSS3 (Grid, Flexbox, CSS Variables), and Vanilla JavaScript — fast-loading and ready for GitHub Pages.
 
 ---
 
-## 📁 Project Structure
+## 📁 Repository Structure
 
 ```text
-├── index.html      # Complete standalone B2B platform (HTML, CSS, JS, and i18n dictionary)
-└── README.md       # Project documentation
+├── index.html                                    # Complete standalone B2B platform (HTML, CSS, JS, and i18n dictionary)
+├── README.md                                     # Project documentation
+├── file_1797001857751.jpg                        # Visual asset: Georgian Premium Wine
+├── file_00000000fbf08211aa32ff7757092795.png     # Visual asset: Selected Georgian Spirits
+└── file_1797002705612.jpg                        # Visual asset: Distribution Partnerships
