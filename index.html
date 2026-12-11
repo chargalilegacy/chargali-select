@@ -331,7 +331,7 @@ button,input,select,textarea{font-family:inherit}
 
 /* POSITIONING / ABOUT B2B BLOCK */
 .intro{
- max-width:900px;
+ max-width:940px;
  margin:0 auto;
  background:var(--surface);
  border:1px solid var(--border);
@@ -339,6 +339,15 @@ button,input,select,textarea{font-family:inherit}
  border-radius:var(--radius-lg);
  padding:44px 48px;
  box-shadow:var(--shadow-sm);
+}
+.intro-media{
+ width:100%;
+ max-height:360px;
+ object-fit:cover;
+ border-radius:var(--radius-md);
+ margin-bottom:26px;
+ border:1px solid var(--border);
+ display:block;
 }
 .intro .section-head{
  text-align:left;
@@ -893,6 +902,10 @@ html[dir="rtl"] .contact-form{direction:rtl}
  <div class="container">
 
   <div class="intro">
+   <img class="intro-media"
+        src="https://raw.githubusercontent.com/chargalilegacy/chargali-select/main/file_000000009314821198e896ca8fb5c598.png"
+        alt="Georgian Products. International Opportunities.">
+
    <div class="section-head">
     <div class="kicker" data-i18n="aboutKicker">OUR POSITIONING</div>
 
@@ -952,6 +965,9 @@ html[dir="rtl"] .contact-form{direction:rtl}
    </article>
 
    <article class="card">
+    <img class="card-media"
+         src="https://raw.githubusercontent.com/chargalilegacy/chargali-select/main/selected-drinks.jpg"
+         alt="Georgian Chacha">
     <div class="card-number">03 / CHACHA</div>
     <h3 data-i18n="chachaTitle">Georgian Chacha</h3>
     <div class="line"></div>
