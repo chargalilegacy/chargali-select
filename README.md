@@ -22,6 +22,7 @@
   - Split B2B Hero section with product category overview (`01 / WINE`, `02 / BRANDY`, `03 / CHACHA`, `04 / SPIRITS`)
   - Dedicated visual showcase blocks for Positioning, Georgian Premium Wine, Georgian Chacha, Selected Georgian Spirits, Business Network, Distribution Partnerships, International Markets, and Business Enquiry
   - Structured sections for International Buyers & Georgian Producers network, Cooperation Models, Target Regions, and Chargali Legacy Vision
+- **Posts & Announcements Form:** Interactive client-side post creation, category tagging (`TRADE UPDATE`, `PORTFOLIO`, `MARKETS`, `CHARGALI LEGACY`), feed rendering, and post deletion persisted via `localStorage`.
 - **Direct B2B Enquiry Form:** Pre-formats subject lines and inquiry details (Name, Company, Business Email, Country/Region, Area of Interest, Message) directly into an email client (`chargalilegacy@gmail.com`).
 - **Zero-Dependency Static Build:** Pure semantic HTML5, modern CSS3 (Grid, Flexbox, CSS Variables), and Vanilla JavaScript — fast-loading and ready for GitHub Pages.
 
@@ -30,7 +31,7 @@
 ## 📁 Repository Structure
 
 ```text
-├── index.html                                    # Complete standalone B2B platform (HTML, CSS, JS, and i18n dictionary)
+├── index.html                                    # Complete standalone B2B platform (HTML, CSS, JS, posts feed, and i18n dictionary)
 ├── README.md                                     # Project documentation
 ├── file_000000009314821198e896ca8fb5c598.png     # Visual asset: Our Positioning (Georgian Products. International Opportunities.)
 ├── file_1797001857751.jpg                        # Visual asset: Georgian Premium Wine
@@ -40,4 +41,4 @@
 ├── Screenshot_20261201_192622_Gallery.jpg        # Visual asset: Our Business Network (2)
 ├── file_1797002705612.jpg                        # Visual asset: Distribution Partnerships
 ├── file_00000000aa4482118d789d77d18e50a8.png     # Visual asset: Exploring International Markets (Africa, Middle East, Asia)
-└── CONTACT-US.jpg                                # Visual asset: Let's Build Business Connections (replace if using a custom filename)
+└── file_1797002534176.jpg                        # Visual asset: Let's Build Business Connections
