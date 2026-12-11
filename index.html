@@ -353,7 +353,7 @@ button,input,select,textarea{font-family:inherit}
 }
 .intro p:last-child{margin-bottom:0}
 
-/* PORTFOLIO GRID */
+/* PORTFOLIO GRID & MEDIA */
 .cards{
  display:grid;
  grid-template-columns:repeat(2,1fr);
@@ -372,6 +372,15 @@ button,input,select,textarea{font-family:inherit}
  transform:translateY(-4px);
  border-color:var(--gold);
  box-shadow:var(--shadow-md);
+}
+.card-media{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+ border-radius:var(--radius-md);
+ margin-bottom:18px;
+ border:1px solid var(--border);
+ display:block;
 }
 .card-number{
  display:inline-block;
@@ -471,6 +480,15 @@ button,input,select,textarea{font-family:inherit}
 .model:hover{
  border-color:rgba(200,165,92,.6);
  background:rgba(255,255,255,.06);
+}
+.model-media{
+ width:100%;
+ height:175px;
+ object-fit:cover;
+ border-radius:var(--radius-sm);
+ margin-bottom:16px;
+ border:1px solid rgba(255,255,255,.16);
+ display:block;
 }
 .model h3{
  color:#ebd197;
@@ -913,6 +931,9 @@ html[dir="rtl"] .contact-form{direction:rtl}
   <div class="cards">
 
    <article class="card">
+    <img class="card-media"
+         src="https://raw.githubusercontent.com/chargalilegacy/chargali-select/main/file_1797001857751.jpg"
+         alt="Georgian Premium Wine">
     <div class="card-number">01 / WINE</div>
     <h3 data-i18n="wineTitle">Georgian Premium Wine</h3>
     <div class="line"></div>
@@ -940,6 +961,9 @@ html[dir="rtl"] .contact-form{direction:rtl}
    </article>
 
    <article class="card">
+    <img class="card-media"
+         src="https://raw.githubusercontent.com/chargalilegacy/chargali-select/main/file_00000000fbf08211aa32ff7757092795.png"
+         alt="Selected Georgian Spirits">
     <div class="card-number">04 / SPIRITS</div>
     <h3 data-i18n="spiritsTitle">Selected Georgian Spirits</h3>
     <div class="line"></div>
@@ -1027,6 +1051,9 @@ html[dir="rtl"] .contact-form{direction:rtl}
    </div>
 
    <div class="model">
+    <img class="model-media"
+         src="https://raw.githubusercontent.com/chargalilegacy/chargali-select/main/file_1797002705612.jpg"
+         alt="Distribution Partnerships">
     <h3 data-i18n="model2Title">Distribution Partnerships</h3>
     <p data-i18n="model2Text">
      Developing commercial supply and distribution relationships.
