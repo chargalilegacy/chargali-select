@@ -91,17 +91,19 @@ button,input,select,textarea{font-family:inherit}
 .nav-links{
  display:flex;
  align-items:center;
- gap:22px;
+ gap:18px;
+ flex-wrap:wrap;
 }
 .nav-links a{
- font-size:11.5px;
+ font-size:11px;
  font-weight:700;
- letter-spacing:.9px;
+ letter-spacing:.8px;
  text-transform:uppercase;
  color:#3c4d43;
  padding:6px 0;
  border-bottom:2px solid transparent;
  transition:.2s ease;
+ white-space:nowrap;
 }
 .nav-links a:hover{
  color:var(--forest);
@@ -606,6 +608,104 @@ button,input,select,textarea{font-family:inherit}
  color:#ebd197;
 }
 
+/* NEW POSTS SECTION & FORM */
+.posts-layout{
+ display:grid;
+ grid-template-columns:1fr 1.25fr;
+ gap:28px;
+ align-items:start;
+}
+.post-form-card{
+ background:var(--white);
+ border:1px solid var(--border);
+ border-radius:var(--radius-lg);
+ padding:32px;
+ box-shadow:var(--shadow-sm);
+}
+.post-form-card h3{
+ font-family:Georgia,"Times New Roman",serif;
+ color:var(--forest);
+ font-size:23px;
+ font-weight:normal;
+ margin:0 0 18px;
+ padding-bottom:12px;
+ border-bottom:1px solid var(--border);
+}
+.post-form{
+ display:grid;
+ gap:16px;
+}
+.posts-feed{
+ display:grid;
+ gap:18px;
+}
+.post-item{
+ background:var(--white);
+ border:1px solid var(--border);
+ border-left:4px solid var(--gold);
+ border-radius:var(--radius-lg);
+ padding:24px 26px;
+ box-shadow:var(--shadow-sm);
+ transition:.2s ease;
+}
+.post-item:hover{
+ box-shadow:var(--shadow-md);
+}
+.post-meta{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:10px;
+ font-size:12px;
+ color:var(--muted);
+}
+.post-tag{
+ display:inline-block;
+ background:var(--gold-soft);
+ color:#8f7139;
+ font-weight:700;
+ padding:3px 10px;
+ border-radius:6px;
+ letter-spacing:.8px;
+ text-transform:uppercase;
+ font-size:10.5px;
+}
+.post-item h4{
+ font-family:Georgia,"Times New Roman",serif;
+ color:var(--forest);
+ font-size:21px;
+ font-weight:normal;
+ margin:0 0 8px;
+}
+.post-item p{
+ margin:0;
+ color:#3c4d43;
+ font-size:14.5px;
+ white-space:pre-line;
+}
+.post-actions{
+ display:flex;
+ justify-content:flex-end;
+ margin-top:14px;
+}
+.post-delete{
+ background:transparent;
+ border:1px solid var(--border);
+ color:var(--muted);
+ border-radius:6px;
+ padding:5px 10px;
+ font-size:11.5px;
+ cursor:pointer;
+ transition:.18s ease;
+}
+.post-delete:hover{
+ color:#8f2d2d;
+ border-color:#d49a9a;
+ background:#fdf6f6;
+}
+
 /* B2B ENQUIRY FORM */
 .contact{
  background:var(--surface);
@@ -621,7 +721,7 @@ button,input,select,textarea{font-family:inherit}
 }
 .contact-media{
  width:100%;
- max-height:260px;
+ max-height:280px;
  object-fit:cover;
  border-radius:var(--radius-md);
  margin-bottom:24px;
@@ -762,15 +862,22 @@ html[dir="rtl"] .intro{
  border-left:1px solid var(--border);
  border-right:4px solid var(--gold);
 }
+html[dir="rtl"] .post-item{
+ border-left:1px solid var(--border);
+ border-right:4px solid var(--gold);
+}
 html[dir="rtl"] .nav,
 html[dir="rtl"] .buttons,
-html[dir="rtl"] .hero-metric-row{
+html[dir="rtl"] .hero-metric-row,
+html[dir="rtl"] .post-meta{
  direction:rtl;
 }
 html[dir="rtl"] .card,
 html[dir="rtl"] .panel,
 html[dir="rtl"] .model,
 html[dir="rtl"] .region,
+html[dir="rtl"] .post-form-card,
+html[dir="rtl"] .post-item,
 html[dir="rtl"] .contact-card{
  text-align:right;
 }
@@ -797,6 +904,9 @@ html[dir="rtl"] .contact-form{direction:rtl}
  .hero-grid{
   grid-template-columns:1fr;
   gap:32px;
+ }
+ .posts-layout{
+  grid-template-columns:1fr;
  }
  .nav-links{
   display:none;
@@ -829,7 +939,7 @@ html[dir="rtl"] .contact-form{direction:rtl}
  .languages button{padding:5px 7px;font-size:10.5px}
  .hero{padding:54px 0 64px}
  .section{padding:64px 0}
- .intro{padding:28px 22px}
+ .intro,.post-form-card{padding:26px 20px}
  .contact-card{padding:26px 20px}
  .cards,.network-gallery,.columns,.regions{grid-template-columns:1fr}
  .contact-form{grid-template-columns:1fr}
@@ -855,6 +965,7 @@ html[dir="rtl"] .contact-form{direction:rtl}
    <a href="#partners" data-i18n="navPartners">PARTNERS</a>
    <a href="#markets" data-i18n="navMarkets">MARKETS</a>
    <a href="#legacy" data-i18n="navLegacy">CHARGALI LEGACY</a>
+   <a href="#posts" data-i18n="navPosts">POSTS</a>
    <a href="#contact" data-i18n="navContact">CONTACT</a>
   </nav>
 
@@ -1147,7 +1258,7 @@ html[dir="rtl"] .contact-form{direction:rtl}
 
   <img class="markets-banner"
        src="https://raw.githubusercontent.com/chargalilegacy/chargali-select/main/file_00000000aa4482118d789d77d18e50a8.png"
-       alt="Exploring International Markets">[cite: 8]
+       alt="Exploring International Markets">
 
   <div class="regions">
 
@@ -1224,6 +1335,59 @@ html[dir="rtl"] .contact-form{direction:rtl}
  </div>
 </section>
 
+<!-- NEW POSTS -->
+
+<section class="section" id="posts">
+ <div class="container">
+
+  <div class="section-head">
+   <div class="kicker" data-i18n="postsKicker">TRADE UPDATES & NEWS</div>
+   <h2 class="section-title" data-i18n="postsTitle">
+    Latest Posts & Announcements
+   </h2>
+   <p data-i18n="postsText">
+    Publish trade updates, portfolio highlights, market news, or partnership announcements.
+   </p>
+  </div>
+
+  <div class="posts-layout">
+
+   <div class="post-form-card">
+    <h3 data-i18n="postFormTitle">Create New Post</h3>
+    <form class="post-form" id="postForm">
+     <div class="field">
+      <label for="postCategory" data-i18n="postCategoryLabel">Category</label>
+      <select id="postCategory">
+       <option value="TRADE UPDATE">TRADE UPDATE</option>
+       <option value="PORTFOLIO">PORTFOLIO</option>
+       <option value="MARKETS">MARKETS</option>
+       <option value="CHARGALI LEGACY">CHARGALI LEGACY</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label for="postTitle" data-i18n="postTitleLabel">Post Title</label>
+      <input id="postTitle" required placeholder="Enter post headline...">
+     </div>
+
+     <div class="field">
+      <label for="postContent" data-i18n="postContentLabel">Post Content</label>
+      <textarea id="postContent" required placeholder="Write your post details..."></textarea>
+     </div>
+
+     <button class="submit" type="submit" data-i18n="postSubmit">
+      PUBLISH POST →
+     </button>
+    </form>
+   </div>
+
+   <div class="posts-feed" id="postsFeed" aria-live="polite"></div>
+
+  </div>
+
+ </div>
+</section>
+
 <!-- CONTACT -->
 
 <section class="section contact" id="contact">
@@ -1241,8 +1405,8 @@ html[dir="rtl"] .contact-form{direction:rtl}
 
   <div class="contact-card">
    <img class="contact-media"
-        src="https://raw.githubusercontent.com/chargalilegacy/chargali-select/main/CONTACT-US.jpg"
-        alt="Let's Build Business Connections">
+        src="https://raw.githubusercontent.com/chargalilegacy/chargali-select/main/file_1797002534176.jpg"
+        alt="Let's Build Business Connections">[cite: 10]
 
    <form class="contact-form" id="contactForm">
 
@@ -1316,6 +1480,7 @@ html[dir="rtl"] .contact-form{direction:rtl}
   <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
   <a href="#markets" data-i18n="navMarkets">Markets</a>
   <a href="#legacy" data-i18n="navLegacy">Chargali Legacy</a>
+  <a href="#posts" data-i18n="navPosts">Posts</a>
   <a href="#contact" data-i18n="navContact">Contact</a>
  </div>
 
@@ -1333,7 +1498,7 @@ const translations={
 en:{
 navHome:"HOME",navAbout:"ABOUT",navPortfolio:"PORTFOLIO",
 navPartners:"PARTNERS",navMarkets:"MARKETS",
-navLegacy:"CHARGALI LEGACY",navContact:"CONTACT",
+navLegacy:"CHARGALI LEGACY",navPosts:"POSTS",navContact:"CONTACT",
 eyebrow:"A COMMERCIAL INITIATIVE OF CHARGALI LEGACY",
 heroSubtitle:"INTERNATIONAL B2B TRADE PLATFORM",
 heroText:"Connecting selected Georgian wine and spirits producers with international importers, distributors and strategic commercial partners across global markets.",
@@ -1373,6 +1538,10 @@ legacyText1:"CHARGALI SELECT is part of the broader business vision of Chargali 
 legacyText2:"Beyond commercial trade, Chargali Legacy is advancing a long-term mountain hospitality, wellness and eco-tourism development concept in the Pshavi region of Georgia, within the Caucasus Mountains.",
 legacyText3:"We welcome discussions with international investors, hospitality groups, tourism operators and strategic partners interested in exploring development and investment opportunities in Georgia.",
 legacyButton:"EXPLORE INVESTMENT OPPORTUNITIES",legacyButton2:"DISCUSS PARTNERSHIP",
+postsKicker:"TRADE UPDATES & NEWS",postsTitle:"Latest Posts & Announcements",
+postsText:"Publish trade updates, portfolio highlights, market news, or partnership announcements.",
+postFormTitle:"Create New Post",postCategoryLabel:"Category",postTitleLabel:"Post Title",
+postContentLabel:"Post Content",postSubmit:"PUBLISH POST →",postDelete:"Delete",
 contactKicker:"CONTACT OUR TEAM",contactTitle:"Let's Build Business Connections",
 contactText:"Contact us regarding product enquiries, trade partnerships, distribution or strategic cooperation.",
 nameLabel:"Full Name",companyLabel:"Company",emailLabel:"Business Email",countryLabel:"Country / Region",
@@ -1383,7 +1552,7 @@ emailDirect:"Prefer direct email?",footerSubtitle:"International B2B Trade Platf
 ka:{
 navHome:"მთავარი",navAbout:"ჩვენ შესახებ",navPortfolio:"პროდუქცია",
 navPartners:"პარტნიორები",navMarkets:"ბაზრები",
-navLegacy:"ჩარგალი ლეგასი",navContact:"კონტაქტი",
+navLegacy:"ჩარგალი ლეგასი",navPosts:"პოსტები",navContact:"კონტაქტი",
 eyebrow:"ჩარგალი ლეგასის კომერციული ინიციატივა",
 heroSubtitle:"საერთაშორისო B2B სავაჭრო პლატფორმა",
 heroText:"ქართული ღვინისა და ალკოჰოლური სასმელების შერჩეული მწარმოებლების დაკავშირება საერთაშორისო იმპორტიორებთან, დისტრიბუტორებთან და სტრატეგიულ კომერციულ პარტნიორებთან.",
@@ -1422,6 +1591,10 @@ legacyText1:"CHARGALI SELECT არის CHARGALI LEGACY-ის უფრო �
 legacyText2:"კომერციული ვაჭრობის მიღმა, CHARGALI LEGACY ავითარებს გრძელვადიან სამთო სტუმარმასპინძლობის, ველნესისა და ეკოტურიზმის კონცეფციას საქართველოს ფშავის რეგიონში, კავკასიონის მთებში.",
 legacyText3:"მოხარულები ვიქნებით განვიხილოთ თანამშრომლობა საერთაშორისო ინვესტორებთან, სასტუმროების ჯგუფებთან, ტურიზმის ოპერატორებთან და სტრატეგიულ პარტნიორებთან, რომლებსაც საქართველოში განვითარების და საინვესტიციო შესაძლებლობები აინტერესებთ.",
 legacyButton:"საინვესტიციო შესაძლებლობები",legacyButton2:"პარტნიორობის განხილვა",
+postsKicker:"სიახლეები და განახლებები",postsTitle:"ახალი პოსტები და განცხადებები",
+postsText:"გამოაქვეყნეთ სავაჭრო სიახლეები, პორტფელის განახლებები, ბაზრის მიმოხილვები ან პარტნიორობის განცხადებები.",
+postFormTitle:"ახალი პოსტის შექმნა",postCategoryLabel:"კატეგორია",postTitleLabel:"პოსტის სათაური",
+postContentLabel:"პოსტის ტექსტი",postSubmit:"პოსტის გამოქვეყნება →",postDelete:"წაშლა",
 contactKicker:"დაგვიკავშირდით",contactTitle:"შევქმნათ საქმიანი კავშირები",
 contactText:"დაგვიკავშირდით პროდუქციის, სავაჭრო პარტნიორობის, დისტრიბუციის ან სტრატეგიული თანამშრომლობის საკითხებზე.",
 nameLabel:"სახელი და გვარი",companyLabel:"კომპანია",emailLabel:"საქმიანი ელფოსტა",countryLabel:"ქვეყანა / რეგიონი",
@@ -1432,7 +1605,7 @@ emailDirect:"პირდაპირ მოგვწერთ?",footerSubtitle:
 ru:{
 navHome:"ГЛАВНАЯ",navAbout:"О НАС",navPortfolio:"ПРОДУКЦИЯ",
 navPartners:"ПАРТНЁРЫ",navMarkets:"РЫНКИ",
-navLegacy:"CHARGALI LEGACY",navContact:"КОНТАКТЫ",
+navLegacy:"CHARGALI LEGACY",navPosts:"ПОСТЫ",navContact:"КОНТАКТЫ",
 eyebrow:"КОММЕРЧЕСКАЯ ИНИЦИАТИВА CHARGALI LEGACY",
 heroSubtitle:"МЕЖДУНАРОДНАЯ B2B ТОРГОВАЯ ПЛАТФОРМА",
 heroText:"Объединяем избранных грузинских производителей вина и алкогольных напитков с международными импортёрами, дистрибьюторами и стратегическими коммерческими партнёрами.",
@@ -1471,6 +1644,10 @@ legacyText1:"CHARGALI SELECT является частью более широк
 legacyText2:"Помимо коммерческой торговли, Chargali Legacy развивает долгосрочную концепцию горного гостеприимства, велнеса и экотуризма в регионе Пшави в Грузии, в горах Кавказа.",
 legacyText3:"Мы открыты к обсуждениям с международными инвесторами, гостиничными группами, туроператорами и стратегическими партнёрами, заинтересованными в проектах развития и инвестиций в Грузии.",
 legacyButton:"ИНВЕСТИЦИОННЫЕ ВОЗМОЖНОСТИ",legacyButton2:"ОБСУДИТЬ ПАРТНЁРСТВО",
+postsKicker:"НОВОСТИ И ОБНОВЛЕНИЯ",postsTitle:"Новые посты и объявления",
+postsText:"Публикуйте торговые новости, обновления портфеля, обзоры рынков или объявления о партнёрстве.",
+postFormTitle:"Создать новый пост",postCategoryLabel:"Категория",postTitleLabel:"Заголовок поста",
+postContentLabel:"Текст поста",postSubmit:"ОПУБЛИКОВАТЬ ПОСТ →",postDelete:"Удалить",
 contactKicker:"СВЯЗАТЬСЯ С КОМАНДОЙ",contactTitle:"Создадим деловые связи",
 contactText:"Свяжитесь с нами по вопросам продукции, торгового партнёрства, дистрибуции или стратегического сотрудничества.",
 nameLabel:"Имя и фамилия",companyLabel:"Компания",emailLabel:"Рабочий email",countryLabel:"Страна / Регион",
@@ -1481,7 +1658,7 @@ emailDirect:"Предпочитаете прямую почту?",footerSubtitle
 ar:{
 navHome:"الرئيسية",navAbout:"عن المنصة",navPortfolio:"المحفظة",
 navPartners:"الشركاء",navMarkets:"الأسواق",
-navLegacy:"تشارغالي ليغاسي",navContact:"تواصل معنا",
+navLegacy:"تشارغالي ليغاسي",navPosts:"المنشورات",navContact:"تواصل معنا",
 eyebrow:"مبادرة تجارية تابعة لتشارغالي ليغاسي",
 heroSubtitle:"منصة تجارة دولية للأعمال B2B",
 heroText:"ربط منتجين مختارين للنبيذ والمشروبات الروحية الجورجية بالمستوردين والموزعين والشركاء التجاريين الاستراتيجيين في الأسواق العالمية.",
@@ -1520,6 +1697,10 @@ legacyText1:"تُعد CHARGALI SELECT جزءًا من الرؤية التجار�
 legacyText2:"إلى جانب التجارة، تطوّر تشارغالي ليغاسي مفهومًا طويل الأمد للضيافة الجبلية والعافية والسياحة البيئية في منطقة بشافي بجورجيا ضمن جبال القوقاز.",
 legacyText3:"نرحب بالنقاش مع المستثمرين الدوليين ومجموعات الضيافة ومشغلي السياحة والشركاء الاستراتيجيين المهتمين بفرص التطوير والاستثمار في جورجيا.",
 legacyButton:"استكشف الفرص الاستثمارية",legacyButton2:"ناقش الشراكة",
+postsKicker:"التحديثات والأخبار",postsTitle:"أحدث المنشورات والإعلانات",
+postsText:"انشر تحديثات التجارة أو أبرز منتجات المحفظة أو أخبار الأسواق أو إعلانات الشراكة.",
+postFormTitle:"إنشاء منشور جديد",postCategoryLabel:"الفئة",postTitleLabel:"عنوان المنشور",
+postContentLabel:"محتوى المنشور",postSubmit:"نشر المنشور ←",postDelete:"حذف",
 contactKicker:"تواصل مع فريقنا",contactTitle:"لنبنِ روابط أعمال",
 contactText:"تواصل معنا بخصوص استفسارات المنتجات أو الشراكات التجارية أو التوزيع أو التعاون الاستراتيجي.",
 nameLabel:"الاسم الكامل",companyLabel:"الشركة",emailLabel:"البريد الإلكتروني للعمل",countryLabel:"الدولة / المنطقة",
@@ -1532,8 +1713,111 @@ emailDirect:"تفضل البريد المباشر؟",footerSubtitle:"منصة ت
 const buttons=document.querySelectorAll(".languages button");
 const menuToggle=document.getElementById("menuToggle");
 const navigation=document.getElementById("navigation");
+const postsFeed=document.getElementById("postsFeed");
+const postForm=document.getElementById("postForm");
+const POSTS_STORAGE_KEY="chargaliSelectPosts";
+
+let currentLang=localStorage.getItem("chargaliLang")||"en";
+
+const defaultPosts=[
+ {
+  id:"post-1",
+  category:"TRADE UPDATE",
+  title:"CHARGALI SELECT Expands B2B Outreach Across Key Markets",
+  content:"Connecting selected Georgian wine, chacha, brandy, and spirits producers with qualified buyers across Africa, the Middle East, and Asia.",
+  date:new Date().toISOString().slice(0,10)
+ }
+];
+
+function loadPosts(){
+ try{
+  const saved=localStorage.getItem(POSTS_STORAGE_KEY);
+  if(saved){
+   const parsed=JSON.parse(saved);
+   if(Array.isArray(parsed))return parsed;
+  }
+ }catch(err){}
+ return defaultPosts.slice();
+}
+
+function savePosts(posts){
+ try{
+  localStorage.setItem(POSTS_STORAGE_KEY,JSON.stringify(posts));
+ }catch(err){}
+}
+
+function renderPosts(){
+ const posts=loadPosts();
+ const dict=translations[currentLang]||translations.en;
+ postsFeed.innerHTML="";
+
+ posts.forEach(post=>{
+  const article=document.createElement("article");
+  article.className="post-item";
+
+  const meta=document.createElement("div");
+  meta.className="post-meta";
+
+  const tag=document.createElement("span");
+  tag.className="post-tag";
+  tag.textContent=post.category||"TRADE UPDATE";
+
+  const dateEl=document.createElement("span");
+  dateEl.textContent=post.date||"";
+
+  meta.appendChild(tag);
+  meta.appendChild(dateEl);
+
+  const heading=document.createElement("h4");
+  heading.textContent=post.title;
+
+  const body=document.createElement("p");
+  body.textContent=post.content;
+
+  const actions=document.createElement("div");
+  actions.className="post-actions";
+
+  const delBtn=document.createElement("button");
+  delBtn.type="button";
+  delBtn.className="post-delete";
+  delBtn.textContent=dict.postDelete||"Delete";
+  delBtn.addEventListener("click",()=>{
+   const updated=loadPosts().filter(item=>item.id!==post.id);
+   savePosts(updated);
+   renderPosts();
+  });
+
+  actions.appendChild(delBtn);
+  article.appendChild(meta);
+  article.appendChild(heading);
+  article.appendChild(body);
+  article.appendChild(actions);
+  postsFeed.appendChild(article);
+ });
+}
+
+postForm.addEventListener("submit",function(e){
+ e.preventDefault();
+ const category=document.getElementById("postCategory").value;
+ const title=document.getElementById("postTitle").value.trim();
+ const content=document.getElementById("postContent").value.trim();
+ if(!title||!content)return;
+
+ const posts=loadPosts();
+ posts.unshift({
+  id:"post-"+Date.now(),
+  category:category,
+  title:title,
+  content:content,
+  date:new Date().toISOString().slice(0,10)
+ });
+ savePosts(posts);
+ postForm.reset();
+ renderPosts();
+});
 
 function setLanguage(lang){
+ currentLang=lang;
  const dict=translations[lang]||translations.en;
 
  document.querySelectorAll("[data-i18n]").forEach(el=>{
@@ -1551,6 +1835,7 @@ function setLanguage(lang){
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  localStorage.setItem("chargaliLang",lang);
+ renderPosts();
 }
 
 buttons.forEach(btn=>{
@@ -1588,7 +1873,7 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
 
 document.getElementById("year").textContent=new Date().getFullYear();
 
-setLanguage(localStorage.getItem("chargaliLang")||"en");
+setLanguage(currentLang);
 
 })();
 </script>
