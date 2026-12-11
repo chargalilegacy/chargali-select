@@ -528,7 +528,17 @@ button,input,select,textarea{font-family:inherit}
  line-height:1.7;
 }
 
-/* REGIONS */
+/* MARKETS BANNER & REGIONS */
+.markets-banner{
+ width:100%;
+ max-height:380px;
+ object-fit:cover;
+ border-radius:var(--radius-lg);
+ margin-bottom:28px;
+ border:1px solid var(--border);
+ box-shadow:var(--shadow-sm);
+ display:block;
+}
 .regions{
  display:grid;
  grid-template-columns:repeat(3,1fr);
@@ -608,6 +618,15 @@ button,input,select,textarea{font-family:inherit}
  border-radius:var(--radius-lg);
  padding:42px;
  box-shadow:var(--shadow-md);
+}
+.contact-media{
+ width:100%;
+ max-height:260px;
+ object-fit:cover;
+ border-radius:var(--radius-md);
+ margin-bottom:24px;
+ border:1px solid var(--border);
+ display:block;
 }
 .contact-form{
  display:grid;
@@ -1126,6 +1145,10 @@ html[dir="rtl"] .contact-form{direction:rtl}
    </p>
   </div>
 
+  <img class="markets-banner"
+       src="https://raw.githubusercontent.com/chargalilegacy/chargali-select/main/file_00000000aa4482118d789d77d18e50a8.png"
+       alt="Exploring International Markets">[cite: 8]
+
   <div class="regions">
 
    <div class="region">
@@ -1217,6 +1240,10 @@ html[dir="rtl"] .contact-form{direction:rtl}
   </div>
 
   <div class="contact-card">
+   <img class="contact-media"
+        src="https://raw.githubusercontent.com/chargalilegacy/chargali-select/main/CONTACT-US.jpg"
+        alt="Let's Build Business Connections">
+
    <form class="contact-form" id="contactForm">
 
     <div class="field">
