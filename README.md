@@ -12,7 +12,7 @@ International B2B trade platform connecting selected Georgian wine, brandy, chac
 
 ## Sections & Features
 
-* **Header & Navigation (`#home`, `#about`, `#portfolio`, `#partners`, `#markets`, `#legacy`, `#posts`, `#contact`)** — Sticky navigation bar featuring a subtle wine bottle background motif, language switcher (`EN`, `KA`, `RU`, `AR`), and mobile menu toggle.
+* **Hero & Background Motif (`#home`)** — Full-bleed hero section featuring a gold wine bottle and glass background motif with warm gradient accents, language switcher (`EN`, `KA`, `RU`, `AR`), and mobile menu toggle.
 * **Portfolio (`#portfolio`)** — Curated B2B showcase covering Georgian Premium Wine, Georgian Brandy, Georgian Chacha, and Selected Georgian Spirits.
 * **Business Network & Partnership Models (`#partners`)** — Dedicated profiles for international buyers and Georgian producers alongside trade brokerage, distribution partnership, and market representation models.
 * **Global Markets & Chargali Legacy (`#markets`, `#legacy`)** — Regional trade focus across Africa, the Middle East, and Asia, linked to **Chargali Legacy** (`https://chargali-legacy.blogspot.com/?m=1`) and its Pshavi mountain hospitality, wellness, and eco-tourism vision.
