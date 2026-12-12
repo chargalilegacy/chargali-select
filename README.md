@@ -1,44 +1,58 @@
 # CHARGALI SELECT — International B2B Trade Platform
 
-**CHARGALI SELECT** is an international B2B commercial initiative of **Chargali Legacy**, connecting selected Georgian wine and spirits producers with international importers, distributors, wholesalers, and strategic commercial partners across Africa, the Middle East, and Asia.
+[![CHARGALI LEGACY](https://img.shields.io/badge/CHARGALI_LEGACY-Official_Platform-c8a55c?style=for-the-badge)](https://chargali-legacy.blogspot.com/?m=1)
+[![CHARGALI SELECT](https://img.shields.io/badge/CHARGALI_SELECT-B2B_Platform-161b18?style=for-the-badge)](https://chargalilegacy.github.io/chargali-select/)
+
+> **A Commercial Initiative of CHARGALI LEGACY**  
+> Connecting selected Georgian wine and spirits producers with international importers, distributors, and strategic commercial partners across global markets.
 
 ---
 
-## 🌐 Live Platform & Ecosystem
-- **CHARGALI SELECT:** Static B2B Trade Website (`chargali-select`)
-- **Chargali Legacy:** [https://chargali-legacy.blogspot.com/?m=1](https://chargali-legacy.blogspot.com/?m=1)
+## Quick Navigation
+
+<p>
+  <a href="https://chargali-legacy.blogspot.com/?m=1" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Visit_Chargali_Legacy-c8a55c?style=for-the-badge" alt="Visit Chargali Legacy">
+  </a>
+  <a href="https://chargalilegacy.github.io/chargali-select/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Live_B2B_Website-161b18?style=for-the-badge" alt="Live B2B Website">
+  </a>
+</p>
 
 ---
 
-## ✨ Key Features
+## Overview
 
-- **Multi-Language Support (4 Languages):** Instant client-side switching with persistent `localStorage` state:
-  - `EN` — English
-  - `KA` — Georgian (ქართული)
-  - `RU` — Russian (Русский)
-  - `AR` — Arabic (العربية) with full automatic **RTL (Right-to-Left)** layout mirroring
-- **Modern B2B Architecture:**
-  - Sticky glassmorphic navigation bar with responsive mobile menu
-  - Split B2B Hero section with product category overview (`01 / WINE`, `02 / BRANDY`, `03 / CHACHA`, `04 / SPIRITS`)
-  - Dedicated visual showcase blocks for Positioning, Georgian Premium Wine, Georgian Chacha, Selected Georgian Spirits, Business Network, Distribution Partnerships, International Markets, and Business Enquiry
-  - Structured sections for International Buyers & Georgian Producers network, Cooperation Models, Target Regions, and Chargali Legacy Vision
-- **Posts & Announcements Form:** Interactive client-side post creation, category tagging (`TRADE UPDATE`, `PORTFOLIO`, `MARKETS`, `CHARGALI LEGACY`), feed rendering, and post deletion persisted via `localStorage`.
-- **Direct B2B Enquiry Form:** Pre-formats subject lines and inquiry details (Name, Company, Business Email, Country/Region, Area of Interest, Message) directly into an email client (`chargalilegacy@gmail.com`).
-- **Zero-Dependency Static Build:** Pure semantic HTML5, modern CSS3 (Grid, Flexbox, CSS Variables), and Vanilla JavaScript — fast-loading and ready for GitHub Pages.
+**CHARGALI SELECT** is an international B2B trade platform dedicated to introducing distinctive Georgian alcoholic beverages to qualified international buyers, distributors, wholesalers, and hospitality partners.
+
+### Core Portfolio
+* **01 / Wine** — Selected wines from Georgian wine regions and established producers.
+* **02 / Brandy** — Quality Georgian brandy and selected premium spirits.
+* **03 / Chacha** — Traditional Georgian chacha from selected producers.
+* **04 / Spirits** — Curated Georgian alcoholic beverages from established manufacturers.
+
+### Partnership Models
+* **Trade Brokerage** — Connecting qualified buyers with selected Georgian producers.
+* **Distribution Partnerships** — Developing commercial supply and distribution relationships.
+* **Market Representation** — Introducing selected Georgian products and brands to international markets.
+
+### Target International Regions
+* **Africa**
+* **Middle East**
+* **Asia**
 
 ---
 
-## 📁 Repository Structure
+## Features
+* **Dark Luxury B2B Interface** — Obsidian & gold executive design system.
+* **Multilingual Support (`EN`, `KA`, `RU`, `AR`)** — Instant client-side language switching with full RTL layout support for Arabic.
+* **Dynamic Announcements & Posts** — Built-in trade updates publishing module (`localStorage`).
+* **Direct B2B Enquiry Form** — Structured commercial enquiry workflow connected to `chargalilegacy@gmail.com`.
 
-```text
-├── index.html                                    # Complete standalone B2B platform (HTML, CSS, JS, posts feed, and i18n dictionary)
-├── README.md                                     # Project documentation
-├── file_000000009314821198e896ca8fb5c598.png     # Visual asset: Our Positioning (Georgian Products. International Opportunities.)
-├── file_1797001857751.jpg                        # Visual asset: Georgian Premium Wine
-├── selected-drinks.jpg                           # Visual asset: Georgian Chacha
-├── file_00000000fbf08211aa32ff7757092795.png     # Visual asset: Selected Georgian Spirits
-├── file_00000000d8e882118a481402ff151cb5.png     # Visual asset: Our Business Network (1)
-├── Screenshot_20261201_192622_Gallery.jpg        # Visual asset: Our Business Network (2)
-├── file_1797002705612.jpg                        # Visual asset: Distribution Partnerships
-├── file_00000000aa4482118d789d77d18e50a8.png     # Visual asset: Exploring International Markets (Africa, Middle East, Asia)
-└── file_1797002534176.jpg                        # Visual asset: Let's Build Business Connections
+---
+
+## Contact & Ecosystem
+* **Parent Initiative:** [CHARGALI LEGACY](https://chargali-legacy.blogspot.com/?m=1)
+* **Direct Enquiries:** `chargalilegacy@gmail.com`
+
+© 2026 **CHARGALI SELECT**. A Commercial Initiative of **CHARGALI LEGACY**. All rights reserved.
