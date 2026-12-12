@@ -63,9 +63,7 @@ button,input,select,textarea{font-family:inherit}
  position:sticky;
  top:0;
  z-index:100;
- background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='74' viewBox='0 0 220 74'%3E%3Cg fill='none' stroke='%23c8a55c' stroke-opacity='0.22' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M104 12h12v7c0 2.5 5 5.5 5 10v30c0 2.8-2.2 5-5 5h-12c-2.8 0-5-2.2-5-5V29c0-4.5 5-7.5 5-10z'/%3E%3Cpath d='M104 15h12'/%3E%3Crect x='102' y='35' width='16' height='15' rx='1.5' fill='%23c8a55c' fill-opacity='0.08'/%3E%3Cline x1='105' y1='40' x2='115' y2='40'/%3E%3Cline x1='106' y1='45' x2='114' y2='45'/%3E%3C/g%3E%3C/svg%3E") center / 220px 74px repeat-x,
-  linear-gradient(180deg, rgba(16,20,18,.95) 0%, rgba(11,13,12,.94) 100%);
+ background:rgba(11,13,12,.92);
  backdrop-filter:blur(14px);
  -webkit-backdrop-filter:blur(14px);
  border-bottom:1px solid var(--border-subtle);
@@ -76,8 +74,6 @@ button,input,select,textarea{font-family:inherit}
  align-items:center;
  justify-content:space-between;
  gap:24px;
- position:relative;
- z-index:1;
 }
 .logo{
  font-family:Georgia,"Times New Roman",serif;
@@ -158,12 +154,27 @@ button,input,select,textarea{font-family:inherit}
 
 /* B2B SPLIT HERO */
 .hero{
+ position:relative;
+ overflow:hidden;
  background:
- radial-gradient(circle at 82% 18%, rgba(200,165,92,.16), transparent 44%),
- linear-gradient(145deg, #090b0a 0%, #121614 55%, #191e1b 100%);
+  radial-gradient(circle at 76% 42%, rgba(200,165,92,.22), transparent 48%),
+  radial-gradient(circle at 22% 78%, rgba(122,34,46,.22), transparent 52%),
+  linear-gradient(145deg, #0b0d0c 0%, #141815 55%, #1c1a14 100%);
  color:var(--ink);
  padding:84px 0 92px;
  border-bottom:1px solid var(--border-subtle);
+}
+.hero::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 700'%3E%3Cg fill='none' stroke='%23c8a55c' stroke-opacity='0.22' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Main Wine Bottle --%3E%3Cpath stroke-width='3.2' d='M585 85h50v68c0 24 38 46 38 82v325c0 24-18 42-42 42h-42c-24 0-42-18-42-42V235c0-36 38-58 38-82z'/%3E%3Cpath stroke-width='2.6' d='M585 112h50'/%3E%3Cpath stroke-width='2.2' d='M565 268h90'/%3E%3Crect x='575' y='310' width='70' height='155' rx='6' stroke-width='2.4' fill='%23c8a55c' fill-opacity='0.06'/%3E%3Cpath stroke-width='1.8' d='M592 345h36M588 372h44M596 398h28M590 426h40'/%3E%3C!-- Wine Glass --%3E%3Cpath stroke-width='2.8' d='M705 320c0 62 24 98 56 98s56-36 56-98l-10-72h-92z'/%3E%3Cpath stroke-width='2.2' d='M712 355c24 8 64 8 88 0' fill='%237a222e' fill-opacity='0.22'/%3E%3Cpath stroke-width='2.8' d='M761 418v154M722 572h78'/%3E%3C!-- Decorative Subtle Bottles --%3E%3Cpath stroke-width='2.2' stroke-opacity='0.65' d='M465 170h32v44c0 16 24 30 24 54v220c0 16-12 28-28 28h-24c-16 0-28-12-28-28V268c0-24 24-38 24-54z'/%3E%3Crect x='459' y='315' width='44' height='95' rx='4' stroke-width='1.8' stroke-opacity='0.65'/%3E%3C/g%3E%3C/svg%3E") right 55% / 78% auto no-repeat;
+}
+.hero .container{
+ position:relative;
+ z-index:1;
 }
 .hero-grid{
  display:grid;
@@ -251,7 +262,7 @@ button,input,select,textarea{font-family:inherit}
 
 /* HERO SIDE SUMMARY CARD (VISUAL B2B PANEL) */
 .hero-visual{
- background:var(--bg-card);
+ background:rgba(22,27,24,.92);
  border:1px solid var(--border);
  border-radius:var(--radius-lg);
  overflow:hidden;
@@ -957,6 +968,11 @@ html[dir="rtl"] .contact-form{direction:rtl}
  .logo{font-size:15.5px;letter-spacing:1.2px}
  .languages button{padding:5px 7px;font-size:10.5px}
  .hero{padding:54px 0 64px}
+ .hero::before{
+  background-position:75% 58%;
+  background-size:135% auto;
+  opacity:.85;
+ }
  .section{padding:64px 0}
  .intro,.post-form-card{padding:26px 20px}
  .contact-card{padding:26px 20px}
