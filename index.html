@@ -632,7 +632,94 @@ button,input,select,textarea{font-family:inherit}
  color:var(--gold-bright);
 }
 
-/* NEW POSTS SECTION & FORM */
+/* 6-HOUR FEED HUB & NEW POSTS SECTION */
+.feed-hub-card{
+ background:var(--bg-card);
+ border:1px solid var(--border);
+ border-radius:var(--radius-lg);
+ padding:26px 28px;
+ margin-bottom:28px;
+ box-shadow:var(--shadow-sm);
+}
+.feed-hub-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ flex-wrap:wrap;
+ gap:16px;
+ padding-bottom:18px;
+ margin-bottom:20px;
+ border-bottom:1px solid var(--border-subtle);
+}
+.feed-standby-badge{
+ display:inline-flex;
+ align-items:center;
+ padding:8px 16px;
+ border-radius:999px;
+ background:var(--gold-soft);
+ border:1px solid rgba(200,165,92,.45);
+ color:var(--gold-bright);
+ font-size:12.5px;
+ font-weight:700;
+ letter-spacing:.5px;
+}
+.feed-sync-meta{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:10px;
+}
+html[dir="rtl"] .feed-sync-meta{
+ align-items:flex-end;
+}
+.feed-sync-text{
+ font-size:13.5px;
+ color:var(--ink-soft);
+ line-height:1.5;
+}
+.feed-sync-btn{
+ display:inline-flex;
+ align-items:center;
+ padding:8px 18px;
+ border-radius:999px;
+ background:transparent;
+ border:1px solid rgba(200,165,92,.45);
+ color:var(--gold-bright);
+ font-size:12.5px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s ease;
+}
+.feed-sync-btn:hover{
+ background:var(--gold);
+ border-color:var(--gold);
+ color:#0b0d0c;
+}
+.feed-standby-box{
+ background:var(--bg-main);
+ border:1px solid rgba(200,165,92,.32);
+ border-radius:var(--radius-md);
+ padding:22px 24px;
+}
+.feed-standby-box h3{
+ font-family:Georgia,"Times New Roman",serif;
+ font-size:clamp(22px,3vw,30px);
+ font-weight:normal;
+ line-height:1.25;
+ color:var(--white);
+ margin:0 0 12px;
+}
+.feed-standby-box p{
+ font-size:14.5px;
+ line-height:1.7;
+ color:var(--ink-soft);
+ margin:0 0 12px;
+}
+.feed-standby-box p:last-child{
+ margin-bottom:0;
+ color:var(--muted);
+}
+
 .posts-layout{
  display:grid;
  grid-template-columns:1fr 1.25fr;
@@ -877,7 +964,8 @@ button,input,select,textarea{font-family:inherit}
 [data-i18n]{display:none}
 [data-i18n].show{display:block}
 span[data-i18n].show,
-a[data-i18n].show{display:inline}
+a[data-i18n].show,
+button[data-i18n].show{display:inline}
 
 html[dir="rtl"] body{
  font-family:Arial,Tahoma,sans-serif;
@@ -899,7 +987,8 @@ html[dir="rtl"] .post-item{
 html[dir="rtl"] .nav,
 html[dir="rtl"] .buttons,
 html[dir="rtl"] .hero-metric-row,
-html[dir="rtl"] .post-meta{
+html[dir="rtl"] .post-meta,
+html[dir="rtl"] .feed-hub-top{
  direction:rtl;
 }
 html[dir="rtl"] .card,
@@ -908,7 +997,9 @@ html[dir="rtl"] .model,
 html[dir="rtl"] .region,
 html[dir="rtl"] .post-form-card,
 html[dir="rtl"] .post-item,
-html[dir="rtl"] .contact-card{
+html[dir="rtl"] .contact-card,
+html[dir="rtl"] .feed-hub-card,
+html[dir="rtl"] .feed-standby-box{
  text-align:right;
 }
 html[dir="rtl"] .panel li{
@@ -974,7 +1065,7 @@ html[dir="rtl"] .contact-form{direction:rtl}
   opacity:.85;
  }
  .section{padding:64px 0}
- .intro,.post-form-card{padding:26px 20px}
+ .intro,.post-form-card,.feed-hub-card,.feed-standby-box{padding:24px 18px}
  .contact-card{padding:26px 20px}
  .cards,.network-gallery,.columns,.regions{grid-template-columns:1fr}
  .contact-form{grid-template-columns:1fr}
@@ -1385,6 +1476,22 @@ html[dir="rtl"] .contact-form{direction:rtl}
    </p>
   </div>
 
+  <div class="feed-hub-card">
+   <div class="feed-hub-top">
+    <span class="feed-standby-badge" data-i18n="feedBadge">Unified Feed Stand-By · 6h Cycle</span>
+    <div class="feed-sync-meta">
+     <span class="feed-sync-text" id="feedSyncStatus"></span>
+     <button type="button" class="feed-sync-btn" id="feedSyncBtn" data-i18n="feedSyncBtn">განახლება (6h Sync)</button>
+    </div>
+   </div>
+
+   <div class="feed-standby-box">
+    <h3 data-i18n="feedStandbyTitle">ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.</h3>
+    <p data-i18n="feedStandbyBody">სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.</p>
+    <p data-i18n="feedStandbyCats">Categories: A. Global Economy &amp; Business · B. Tourism &amp; Travel · C. East Africa &amp; Georgia</p>
+   </div>
+  </div>
+
   <div class="posts-layout">
 
    <div class="post-form-card">
@@ -1528,6 +1635,9 @@ html[dir="rtl"] .contact-form{direction:rtl}
 <script>
 (function(){
 
+const SIX_HOURS_MS=6*60*60*1000;
+const FEED_CACHE_KEY="chargaliSelectFeed6h_v1";
+
 const translations={
 
 en:{
@@ -1575,6 +1685,13 @@ legacyText3:"We welcome discussions with international investors, hospitality gr
 legacyButton:"EXPLORE INVESTMENT OPPORTUNITIES",legacyButton2:"DISCUSS PARTNERSHIP",
 postsKicker:"TRADE UPDATES & NEWS",postsTitle:"Latest Posts & Announcements",
 postsText:"Publish trade updates, portfolio highlights, market news, or partnership announcements.",
+feedBadge:"Unified Feed Stand-By · 6h Cycle",
+feedSyncBtn:"განახლება (6h Sync)",
+feedLastSync:"ბოლო სინქრონიზაცია: ",
+feedNextCycle:"შემდეგი 6h ციკლი: ",
+feedStandbyTitle:"ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.",
+feedStandbyBody:"სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.",
+feedStandbyCats:"Categories: A. Global Economy & Business · B. Tourism & Travel · C. East Africa & Georgia",
 postFormTitle:"Create New Post",postCategoryLabel:"Category",postTitleLabel:"Post Title",
 postContentLabel:"Post Content",postSubmit:"PUBLISH POST →",postDelete:"Delete",
 contactKicker:"CONTACT OUR TEAM",contactTitle:"Let's Build Business Connections",
@@ -1628,6 +1745,13 @@ legacyText3:"მოხარულები ვიქნებით გან�
 legacyButton:"საინვესტიციო შესაძლებლობები",legacyButton2:"პარტნიორობის განხილვა",
 postsKicker:"სიახლეები და განახლებები",postsTitle:"ახალი პოსტები და განცხადებები",
 postsText:"გამოაქვეყნეთ სავაჭრო სიახლეები, პორტფელის განახლებები, ბაზრის მიმოხილვები ან პარტნიორობის განცხადებები.",
+feedBadge:"Unified Feed Stand-By · 6h Cycle",
+feedSyncBtn:"განახლება (6h Sync)",
+feedLastSync:"ბოლო სინქრონიზაცია: ",
+feedNextCycle:"შემდეგი 6h ციკლი: ",
+feedStandbyTitle:"ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.",
+feedStandbyBody:"სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.",
+feedStandbyCats:"Categories: A. Global Economy & Business · B. Tourism & Travel · C. East Africa & Georgia",
 postFormTitle:"ახალი პოსტის შექმნა",postCategoryLabel:"კატეგორია",postTitleLabel:"პოსტის სათაური",
 postContentLabel:"პოსტის ტექსტი",postSubmit:"პოსტის გამოქვეყნება →",postDelete:"წაშლა",
 contactKicker:"დაგვიკავშირდით",contactTitle:"შევქმნათ საქმიანი კავშირები",
@@ -1681,6 +1805,13 @@ legacyText3:"Мы открыты к обсуждениям с междунаро
 legacyButton:"ИНВЕСТИЦИОННЫЕ ВОЗМОЖНОСТИ",legacyButton2:"ОБСУДИТЬ ПАРТНЁРСТВО",
 postsKicker:"НОВОСТИ И ОБНОВЛЕНИЯ",postsTitle:"Новые посты и объявления",
 postsText:"Публикуйте торговые новости, обновления портфеля, обзоры рынков или объявления о партнёрстве.",
+feedBadge:"Unified Feed Stand-By · 6h Cycle",
+feedSyncBtn:"განახლება (6h Sync)",
+feedLastSync:"ბოლო სინქრონიზაცია: ",
+feedNextCycle:"შემდეგი 6h ციკლი: ",
+feedStandbyTitle:"ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.",
+feedStandbyBody:"სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.",
+feedStandbyCats:"Categories: A. Global Economy & Business · B. Tourism & Travel · C. East Africa & Georgia",
 postFormTitle:"Создать новый пост",postCategoryLabel:"Категория",postTitleLabel:"Заголовок поста",
 postContentLabel:"Текст поста",postSubmit:"ОПУБЛИКОВАТЬ ПОСТ →",postDelete:"Удалить",
 contactKicker:"СВЯЗАТЬСЯ С КОМАНДОЙ",contactTitle:"Создадим деловые связи",
@@ -1734,6 +1865,13 @@ legacyText3:"نرحب بالنقاش مع المستثمرين الدوليين 
 legacyButton:"استكشف الفرص الاستثمارية",legacyButton2:"ناقش الشراكة",
 postsKicker:"التحديثات والأخبار",postsTitle:"أحدث المنشورات والإعلانات",
 postsText:"انشر تحديثات التجارة أو أبرز منتجات المحفظة أو أخبار الأسواق أو إعلانات الشراكة.",
+feedBadge:"Unified Feed Stand-By · 6h Cycle",
+feedSyncBtn:"განახლება (6h Sync)",
+feedLastSync:"ბოლო სინქრონიზაცია: ",
+feedNextCycle:"შემდეგი 6h ციკლი: ",
+feedStandbyTitle:"ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.",
+feedStandbyBody:"სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.",
+feedStandbyCats:"Categories: A. Global Economy & Business · B. Tourism & Travel · C. East Africa & Georgia",
 postFormTitle:"إنشاء منشور جديد",postCategoryLabel:"الفئة",postTitleLabel:"عنوان المنشور",
 postContentLabel:"محتوى المنشور",postSubmit:"نشر المنشور ←",postDelete:"حذف",
 contactKicker:"تواصل مع فريقنا",contactTitle:"لنبنِ روابط أعمال",
@@ -1750,6 +1888,7 @@ const menuToggle=document.getElementById("menuToggle");
 const navigation=document.getElementById("navigation");
 const postsFeed=document.getElementById("postsFeed");
 const postForm=document.getElementById("postForm");
+const feedSyncBtn=document.getElementById("feedSyncBtn");
 const POSTS_STORAGE_KEY="chargaliSelectPosts";
 
 let currentLang=localStorage.getItem("chargaliLang")||"en";
@@ -1763,6 +1902,57 @@ const defaultPosts=[
   date:new Date().toISOString().slice(0,10)
  }
 ];
+
+function formatClock12(dateObj){
+ const h=dateObj.getHours();
+ const m=String(dateObj.getMinutes()).padStart(2,"0");
+ const period=h>=12?"PM":"AM";
+ const h12=String(h%12||12).padStart(2,"0");
+ return `${h12}:${m} ${period}`;
+}
+
+function loadFeedCycle(){
+ try{
+  const raw=localStorage.getItem(FEED_CACHE_KEY);
+  if(raw){
+   const parsed=JSON.parse(raw);
+   if(parsed&&typeof parsed.lastSync==="number")return parsed;
+  }
+ }catch(err){}
+ const now=Date.now();
+ return {lastSync:now};
+}
+
+function saveFeedCycle(lastSync){
+ try{
+  localStorage.setItem(FEED_CACHE_KEY,JSON.stringify({lastSync}));
+ }catch(err){}
+}
+
+function updateFeedSyncStatus(lastSync){
+ const dict=translations[currentLang]||translations.en;
+ const el=document.getElementById("feedSyncStatus");
+ if(!el)return;
+ const stamp=lastSync||Date.now();
+ const lastStr=formatClock12(new Date(stamp));
+ const nextStr=formatClock12(new Date(stamp+SIX_HOURS_MS));
+ el.innerHTML=`${dict.feedLastSync}${lastStr} · ${dict.feedNextCycle}<br>${nextStr}`;
+}
+
+function triggerSixHourSync(force){
+ const state=loadFeedCycle();
+ const now=Date.now();
+ if(force||!state.lastSync||(now-state.lastSync>=SIX_HOURS_MS)){
+  saveFeedCycle(now);
+  updateFeedSyncStatus(now);
+ }else{
+  updateFeedSyncStatus(state.lastSync);
+ }
+}
+
+feedSyncBtn.addEventListener("click",()=>{
+ triggerSixHourSync(true);
+});
 
 function loadPosts(){
  try{
@@ -1870,6 +2060,7 @@ function setLanguage(lang){
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  localStorage.setItem("chargaliLang",lang);
+ updateFeedSyncStatus(loadFeedCycle().lastSync);
  renderPosts();
 }
 
@@ -1909,6 +2100,8 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
 document.getElementById("year").textContent=new Date().getFullYear();
 
 setLanguage(currentLang);
+triggerSixHourSync(false);
+setInterval(()=>triggerSixHourSync(false),SIX_HOURS_MS);
 
 })();
 </script>
