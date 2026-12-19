@@ -170,7 +170,7 @@ button,input,select,textarea{font-family:inherit}
  inset:0;
  pointer-events:none;
  z-index:0;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 700'%3E%3Cg fill='none' stroke='%23c8a55c' stroke-opacity='0.22' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Main Wine Bottle --%3E%3Cpath stroke-width='3.2' d='M585 85h50v68c0 24 38 46 38 82v325c0 24-18 42-42 42h-42c-24 0-42-18-42-42V235c0-36 38-58 38-82z'/%3E%3Cpath stroke-width='2.6' d='M585 112h50'/%3E%3Cpath stroke-width='2.2' d='M565 268h90'/%3E%3Crect x='575' y='310' width='70' height='155' rx='6' stroke-width='2.4' fill='%23c8a55c' fill-opacity='0.06'/%3E%3Cpath stroke-width='1.8' d='M592 345h36M588 372h44M596 398h28M590 426h40'/%3E%3C!-- Wine Glass --%3E%3Cpath stroke-width='2.8' d='M705 320c0 62 24 98 56 98s56-36 56-98l-10-72h-92z'/%3E%3Cpath stroke-width='2.2' d='M712 355c24 8 64 8 88 0' fill='%237a222e' fill-opacity='0.22'/%3E%3Cpath stroke-width='2.8' d='M761 418v154M722 572h78'/%3E%3C!-- Decorative Subtle Bottles --%3E%3Cpath stroke-width='2.2' stroke-opacity='0.65' d='M465 170h32v44c0 16 24 30 24 54v220c0 16-12 28-28 28h-24c-16 0-28-12-28-28V268c0-24 24-38 24-54z'/%3E%3Crect x='459' y='315' width='44' height='95' rx='4' stroke-width='1.8' stroke-opacity='0.65'/%3E%3C/g%3E%3C/svg%3E") right 55% / 78% auto no-repeat;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 700'%3E%3Cg fill='none' stroke='%23c8a55c' stroke-opacity='0.22' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='3.2' d='M585 85h50v68c0 24 38 46 38 82v325c0 24-18 42-42 42h-42c-24 0-42-18-42-42V235c0-36 38-58 38-82z'/%3E%3Cpath stroke-width='2.6' d='M585 112h50'/%3E%3Cpath stroke-width='2.2' d='M565 268h90'/%3E%3Crect x='575' y='310' width='70' height='155' rx='6' stroke-width='2.4' fill='%23c8a55c' fill-opacity='0.06'/%3E%3Cpath stroke-width='1.8' d='M592 345h36M588 372h44M596 398h28M590 426h40'/%3E%3Cpath stroke-width='2.8' d='M705 320c0 62 24 98 56 98s56-36 56-98l-10-72h-92z'/%3E%3Cpath stroke-width='2.2' d='M712 355c24 8 64 8 88 0' fill='%237a222e' fill-opacity='0.22'/%3E%3Cpath stroke-width='2.8' d='M761 418v154M722 572h78'/%3E%3Cpath stroke-width='2.2' stroke-opacity='0.65' d='M465 170h32v44c0 16 24 30 24 54v220c0 16-12 28-28 28h-24c-16 0-28-12-28-28V268c0-24 24-38 24-54z'/%3E%3Crect x='459' y='315' width='44' height='95' rx='4' stroke-width='1.8' stroke-opacity='0.65'/%3E%3C/g%3E%3C/svg%3E") right 55% / 78% auto no-repeat;
 }
 .hero .container{
  position:relative;
@@ -260,7 +260,7 @@ button,input,select,textarea{font-family:inherit}
  transform:translateY(-2px);
 }
 
-/* HERO SIDE SUMMARY CARD (VISUAL B2B PANEL) */
+/* HERO SIDE SUMMARY CARD */
 .hero-visual{
  background:rgba(22,27,24,.92);
  border:1px solid var(--border);
@@ -504,7 +504,7 @@ button,input,select,textarea{font-family:inherit}
  font-weight:700;
 }
 
-/* BUSINESS MODEL (DARK B2B ENTERPRISE BAND) */
+/* BUSINESS MODEL */
 .models-band{
  background:linear-gradient(145deg,#111513 0%,#171c19 100%);
  border-top:1px solid var(--border-subtle);
@@ -675,7 +675,7 @@ html[dir="rtl"] .feed-sync-meta{
 .feed-sync-text{
  font-size:13.5px;
  color:var(--ink-soft);
- line-height:1.5;
+ line-height:1.55;
 }
 .feed-sync-btn{
  display:inline-flex;
@@ -690,10 +690,46 @@ html[dir="rtl"] .feed-sync-meta{
  cursor:pointer;
  transition:.2s ease;
 }
-.feed-sync-btn:hover{
+.feed-sync-btn:hover:not(:disabled){
  background:var(--gold);
  border-color:var(--gold);
  color:#0b0d0c;
+}
+.feed-sync-btn:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
+.feed-filters{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-bottom:18px;
+}
+.feed-filter-btn{
+ background:var(--bg-main);
+ border:1px solid var(--border-subtle);
+ color:var(--ink-soft);
+ border-radius:999px;
+ padding:7px 14px;
+ font-size:12px;
+ font-weight:600;
+ cursor:pointer;
+ transition:.18s ease;
+}
+.feed-filter-btn.active,
+.feed-filter-btn:hover{
+ background:var(--gold);
+ border-color:var(--gold);
+ color:#0b0d0c;
+}
+.feed-alert{
+ margin-bottom:16px;
+ padding:12px 16px;
+ border-radius:var(--radius-sm);
+ background:rgba(160,40,40,.16);
+ border:1px solid rgba(242,155,155,.45);
+ color:#f8c4c4;
+ font-size:13.5px;
 }
 .feed-standby-box{
  background:var(--bg-main);
@@ -703,21 +739,71 @@ html[dir="rtl"] .feed-sync-meta{
 }
 .feed-standby-box h3{
  font-family:Georgia,"Times New Roman",serif;
- font-size:clamp(22px,3vw,30px);
+ font-size:clamp(22px,3vw,28px);
  font-weight:normal;
  line-height:1.25;
  color:var(--white);
- margin:0 0 12px;
+ margin:0 0 10px;
 }
 .feed-standby-box p{
  font-size:14.5px;
  line-height:1.7;
  color:var(--ink-soft);
- margin:0 0 12px;
+ margin:0 0 10px;
 }
 .feed-standby-box p:last-child{
  margin-bottom:0;
  color:var(--muted);
+}
+.approved-feed-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+ gap:18px;
+ margin-top:18px;
+}
+.approved-card{
+ background:var(--bg-main);
+ border:1px solid var(--border-subtle);
+ border-left:3px solid var(--gold);
+ border-radius:var(--radius-md);
+ padding:20px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ gap:12px;
+}
+.approved-card h4{
+ font-family:Georgia,"Times New Roman",serif;
+ color:var(--ink);
+ font-size:18px;
+ font-weight:normal;
+ margin:6px 0 8px;
+}
+.approved-card p{
+ color:var(--ink-soft);
+ font-size:13.5px;
+ margin:0;
+}
+.approved-meta{
+ font-size:11.5px;
+ color:var(--muted);
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ align-items:center;
+}
+.approved-link{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ font-size:12px;
+ font-weight:700;
+ color:var(--gold-bright);
+ text-transform:uppercase;
+ letter-spacing:.6px;
+}
+.approved-link:hover{
+ text-decoration:underline;
 }
 
 .posts-layout{
@@ -1445,7 +1531,7 @@ html[dir="rtl"] .contact-form{direction:rtl}
     <a class="btn btn-gold"
        href="https://chargali-legacy.blogspot.com/?m=1"
        target="_blank"
-       rel="noopener"
+       rel="noopener noreferrer"
        data-i18n="legacyButton">
        EXPLORE INVESTMENT OPPORTUNITIES
     </a>
@@ -1478,18 +1564,29 @@ html[dir="rtl"] .contact-form{direction:rtl}
 
   <div class="feed-hub-card">
    <div class="feed-hub-top">
-    <span class="feed-standby-badge" data-i18n="feedBadge">Unified Feed Stand-By · 6h Cycle</span>
+    <span class="feed-standby-badge" id="feedBadge" data-i18n="feedBadge">Unified Feed Stand-By · 6h Cycle</span>
     <div class="feed-sync-meta">
      <span class="feed-sync-text" id="feedSyncStatus"></span>
      <button type="button" class="feed-sync-btn" id="feedSyncBtn" data-i18n="feedSyncBtn">განახლება (6h Sync)</button>
     </div>
    </div>
 
-   <div class="feed-standby-box">
-    <h3 data-i18n="feedStandbyTitle">ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.</h3>
+   <div class="feed-filters" role="group" aria-label="Feed Categories">
+    <button type="button" class="feed-filter-btn active" data-feed-cat="all">All</button>
+    <button type="button" class="feed-filter-btn" data-feed-cat="economy">A. Global Economy &amp; Business</button>
+    <button type="button" class="feed-filter-btn" data-feed-cat="tourism">B. Tourism &amp; Travel</button>
+    <button type="button" class="feed-filter-btn" data-feed-cat="regional">C. East Africa &amp; Georgia</button>
+   </div>
+
+   <div class="feed-alert" id="feedAlert" role="alert" hidden></div>
+
+   <div class="feed-standby-box" id="feedEmptyBox">
+    <h3 id="feedEmptyTitle" data-i18n="feedStandbyTitle">ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.</h3>
     <p data-i18n="feedStandbyBody">სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.</p>
     <p data-i18n="feedStandbyCats">Categories: A. Global Economy &amp; Business · B. Tourism &amp; Travel · C. East Africa &amp; Georgia</p>
    </div>
+
+   <div class="approved-feed-grid" id="approvedFeedGrid" aria-live="polite"></div>
   </div>
 
   <div class="posts-layout">
@@ -1635,11 +1732,10 @@ html[dir="rtl"] .contact-form{direction:rtl}
 <script>
 (function(){
 
+const FEED_ENDPOINT="data/chargali-select-feed.json";
 const SIX_HOURS_MS=6*60*60*1000;
-const FEED_CACHE_KEY="chargaliSelectFeed6h_v1";
 
 const translations={
-
 en:{
 navHome:"HOME",navAbout:"ABOUT",navPortfolio:"PORTFOLIO",
 navPartners:"PARTNERS",navMarkets:"MARKETS",
@@ -1647,22 +1743,18 @@ navLegacy:"CHARGALI LEGACY",navPosts:"POSTS",navContact:"CONTACT",
 eyebrow:"A COMMERCIAL INITIATIVE OF CHARGALI LEGACY",
 heroSubtitle:"INTERNATIONAL B2B TRADE PLATFORM",
 heroText:"Connecting selected Georgian wine and spirits producers with international importers, distributors and strategic commercial partners across global markets.",
-heroButton:"EXPLORE PARTNERSHIP",
-heroButton2:"DISCOVER OUR VISION",
-aboutKicker:"OUR POSITIONING",
-aboutTitle:"Georgian Products. International Opportunities.",
+heroButton:"EXPLORE PARTNERSHIP",heroButton2:"DISCOVER OUR VISION",
+aboutKicker:"OUR POSITIONING",aboutTitle:"Georgian Products. International Opportunities.",
 aboutText:"CHARGALI SELECT is an international B2B commercial initiative focused on connecting selected Georgian wine and spirits producers with qualified international buyers, distributors, wholesalers and business partners.",
 aboutText2:"We aim to facilitate trade relationships, explore distribution opportunities and develop long-term commercial cooperation across international markets.",
-portfolioKicker:"OUR PORTFOLIO",
-portfolioTitle:"Premium Georgian Wine & Spirits",
+portfolioKicker:"OUR PORTFOLIO",portfolioTitle:"Premium Georgian Wine & Spirits",
 portfolioText:"A curated portfolio of distinctive Georgian products for international trade opportunities.",
 wineTitle:"Georgian Premium Wine",wineText:"Selected wines from Georgian wine regions and established producers.",
 brandyTitle:"Georgian Brandy",brandyText:"Quality Georgian brandy and selected premium spirits.",
 chachaTitle:"Georgian Chacha",chachaText:"Traditional Georgian chacha from selected producers.",
 spiritsTitle:"Selected Georgian Spirits",spiritsText:"A selection of Georgian alcoholic beverages from established manufacturers.",
 portfolioNote:"Product availability, specifications and commercial terms are confirmed individually with producers.",
-partnersKicker:"OUR BUSINESS NETWORK",
-partnersTitle:"Connecting Producers and International Buyers",
+partnersKicker:"OUR BUSINESS NETWORK",partnersTitle:"Connecting Producers and International Buyers",
 buyersTitle:"International Buyers",buyersIntro:"We welcome enquiries from:",
 buyer1:"International importers",buyer2:"Licensed distributors and wholesalers",buyer3:"Premium wine and spirits retailers",buyer4:"Hospitality and beverage companies",buyer5:"Strategic commercial partners",
 producersTitle:"Georgian Producers",producersIntro:"We seek cooperation with:",
@@ -1677,8 +1769,7 @@ marketsText:"Our commercial outlook extends across three broad international reg
 africa:"Africa",africaText:"Building business connections and exploring trade opportunities across African markets.",
 middleEast:"Middle East",middleEastText:"Developing relationships with international buyers and commercial partners.",
 asia:"Asia",asiaText:"Exploring new distribution channels and international business opportunities.",
-legacyKicker:"BEYOND INTERNATIONAL TRADE",
-legacyTitle:"Discover the Broader Vision of Chargali Legacy",
+legacyKicker:"BEYOND INTERNATIONAL TRADE",legacyTitle:"Discover the Broader Vision of Chargali Legacy",
 legacyText1:"CHARGALI SELECT is part of the broader business vision of Chargali Legacy, a Georgian development initiative with international ambitions.",
 legacyText2:"Beyond commercial trade, Chargali Legacy is advancing a long-term mountain hospitality, wellness and eco-tourism development concept in the Pshavi region of Georgia, within the Caucasus Mountains.",
 legacyText3:"We welcome discussions with international investors, hospitality groups, tourism operators and strategic partners interested in exploring development and investment opportunities in Georgia.",
@@ -1686,11 +1777,12 @@ legacyButton:"EXPLORE INVESTMENT OPPORTUNITIES",legacyButton2:"DISCUSS PARTNERSH
 postsKicker:"TRADE UPDATES & NEWS",postsTitle:"Latest Posts & Announcements",
 postsText:"Publish trade updates, portfolio highlights, market news, or partnership announcements.",
 feedBadge:"Unified Feed Stand-By · 6h Cycle",
-feedSyncBtn:"განახლება (6h Sync)",
-feedLastSync:"ბოლო სინქრონიზაცია: ",
-feedNextCycle:"შემდეგი 6h ციკლი: ",
-feedStandbyTitle:"ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.",
-feedStandbyBody:"სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.",
+feedSyncBtn:"Refresh Feed (6h Sync)",
+feedLastSync:"Last successful sync: ",
+feedNextCycle:"Next 6h cycle: ",
+feedApprovedCount:"Approved items: ",
+feedStandbyTitle:"Approved Feed Empty",
+feedStandbyBody:"Approved publications from the 6-hour server pipeline (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC, and official tourism authorities) will appear here once published.",
 feedStandbyCats:"Categories: A. Global Economy & Business · B. Tourism & Travel · C. East Africa & Georgia",
 postFormTitle:"Create New Post",postCategoryLabel:"Category",postTitleLabel:"Post Title",
 postContentLabel:"Post Content",postSubmit:"PUBLISH POST →",postDelete:"Delete",
@@ -1700,7 +1792,6 @@ nameLabel:"Full Name",companyLabel:"Company",emailLabel:"Business Email",country
 interestLabel:"Area of Interest",messageLabel:"Your Message",submit:"SEND BUSINESS ENQUIRY →",
 emailDirect:"Prefer direct email?",footerSubtitle:"International B2B Trade Platform"
 },
-
 ka:{
 navHome:"მთავარი",navAbout:"ჩვენ შესახებ",navPortfolio:"პროდუქცია",
 navPartners:"პარტნიორები",navMarkets:"ბაზრები",
@@ -1709,20 +1800,17 @@ eyebrow:"ჩარგალი ლეგასის კომერციულ
 heroSubtitle:"საერთაშორისო B2B სავაჭრო პლატფორმა",
 heroText:"ქართული ღვინისა და ალკოჰოლური სასმელების შერჩეული მწარმოებლების დაკავშირება საერთაშორისო იმპორტიორებთან, დისტრიბუტორებთან და სტრატეგიულ კომერციულ პარტნიორებთან.",
 heroButton:"პარტნიორობის განხილვა",heroButton2:"ჩვენი ხედვა",
-aboutKicker:"ჩვენი პოზიციონირება",
-aboutTitle:"ქართული პროდუქცია. საერთაშორისო შესაძლებლობები.",
+aboutKicker:"ჩვენი პოზიციონირება",aboutTitle:"ქართული პროდუქცია. საერთაშორისო შესაძლებლობები.",
 aboutText:"CHARGALI SELECT არის საერთაშორისო B2B კომერციული ინიციატივა, რომელიც აკავშირებს ქართული ღვინისა და ალკოჰოლური სასმელების შერჩეულ მწარმოებლებს საერთაშორისო მყიდველებთან, დისტრიბუტორებთან, საბითუმო კომპანიებსა და ბიზნესპარტნიორებთან.",
 aboutText2:"ჩვენი მიზანია სავაჭრო ურთიერთობების ხელშეწყობა, სადისტრიბუციო შესაძლებლობების მოძიება და გრძელვადიანი კომერციული თანამშრომლობის განვითარება.",
-portfolioKicker:"ჩვენი პორტფელი",
-portfolioTitle:"ქართული პრემიუმ ღვინო და სასმელები",
+portfolioKicker:"ჩვენი პორტფელი",portfolioTitle:"ქართული პრემიუმ ღვინო და სასმელები",
 portfolioText:"ქართული გამორჩეული პროდუქციის შერჩეული პორტფელი საერთაშორისო სავაჭრო შესაძლებლობებისთვის.",
 wineTitle:"ქართული პრემიუმ ღვინო",wineText:"შერჩეული ღვინოები ქართული მეღვინეობის რეგიონებიდან და გამოცდილი მწარმოებლებისგან.",
 brandyTitle:"ქართული ბრენდი",brandyText:"ხარისხიანი ქართული ბრენდი და შერჩეული პრემიუმ სასმელები.",
 chachaTitle:"ქართული ჭაჭა",chachaText:"ტრადიციული ქართული ჭაჭა შერჩეული მწარმოებლებისგან.",
 spiritsTitle:"შერჩეული ქართული სასმელები",spiritsText:"ქართული ალკოჰოლური სასმელების შერჩევა გამოცდილი მწარმოებლებისგან.",
 portfolioNote:"პროდუქციის ხელმისაწვდომობა, მახასიათებლები და კომერციული პირობები მწარმოებლებთან ინდივიდუალურად ზუსტდება.",
-partnersKicker:"ჩვენი ბიზნესქსელი",
-partnersTitle:"მწარმოებლებისა და საერთაშორისო მყიდველების დაკავშირება",
+partnersKicker:"ჩვენი ბიზნესქსელი",partnersTitle:"მწარმოებლებისა და საერთაშორისო მყიდველების დაკავშირება",
 buyersTitle:"საერთაშორისო მყიდველები",buyersIntro:"მოხარულები ვიქნებით თანამშრომლობით:",
 buyer1:"საერთაშორისო იმპორტიორებთან",buyer2:"ლიცენზირებულ დისტრიბუტორებთან და საბითუმო კომპანიებთან",buyer3:"პრემიუმ ღვინისა და სასმელების სავაჭრო ქსელებთან",buyer4:"სასტუმროებისა და სასმელების კომპანიებთან",buyer5:"სტრატეგიულ კომერციულ პარტნიორებთან",
 producersTitle:"ქართველი მწარმოებლები",producersIntro:"ვეძებთ თანამშრომლობას:",
@@ -1737,8 +1825,7 @@ marketsText:"ჩვენი კომერციული საქმია�
 africa:"აფრიკა",africaText:"საქმიანი კავშირებისა და სავაჭრო შესაძლებლობების განვითარება აფრიკის ბაზრებზე.",
 middleEast:"ახლო აღმოსავლეთი",middleEastText:"საერთაშორისო მყიდველებთან და კომერციულ პარტნიორებთან ურთიერთობების განვითარება.",
 asia:"აზია",asiaText:"ახალი სადისტრიბუციო არხებისა და საერთაშორისო ბიზნესშესაძლებლობების მოძიება.",
-legacyKicker:"საერთაშორისო ვაჭრობის მიღმა",
-legacyTitle:"გაეცანით ჩარგალი ლეგასის ფართო ხედვას",
+legacyKicker:"საერთაშორისო ვაჭრობის მიღმა",legacyTitle:"გაეცანით ჩარგალი ლეგასის ფართო ხედვას",
 legacyText1:"CHARGALI SELECT არის CHARGALI LEGACY-ის უფრო ფართო ბიზნესხედვის ნაწილი — საქართველოს განვითარების ინიციატივა საერთაშორისო ამბიციებით.",
 legacyText2:"კომერციული ვაჭრობის მიღმა, CHARGALI LEGACY ავითარებს გრძელვადიან სამთო სტუმარმასპინძლობის, ველნესისა და ეკოტურიზმის კონცეფციას საქართველოს ფშავის რეგიონში, კავკასიონის მთებში.",
 legacyText3:"მოხარულები ვიქნებით განვიხილოთ თანამშრომლობა საერთაშორისო ინვესტორებთან, სასტუმროების ჯგუფებთან, ტურიზმის ოპერატორებთან და სტრატეგიულ პარტნიორებთან, რომლებსაც საქართველოში განვითარების და საინვესტიციო შესაძლებლობები აინტერესებთ.",
@@ -1749,7 +1836,8 @@ feedBadge:"Unified Feed Stand-By · 6h Cycle",
 feedSyncBtn:"განახლება (6h Sync)",
 feedLastSync:"ბოლო სინქრონიზაცია: ",
 feedNextCycle:"შემდეგი 6h ციკლი: ",
-feedStandbyTitle:"ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.",
+feedApprovedCount:"დამტკიცებული ჩანაწერები: ",
+feedStandbyTitle:"Approved Feed Empty",
 feedStandbyBody:"სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.",
 feedStandbyCats:"Categories: A. Global Economy & Business · B. Tourism & Travel · C. East Africa & Georgia",
 postFormTitle:"ახალი პოსტის შექმნა",postCategoryLabel:"კატეგორია",postTitleLabel:"პოსტის სათაური",
@@ -1760,7 +1848,6 @@ nameLabel:"სახელი და გვარი",companyLabel:"კომპ
 interestLabel:"ინტერესის სფერო",messageLabel:"შეტყობინება",submit:"გაგზავნეთ საქმიანი მომართვა →",
 emailDirect:"პირდაპირ მოგვწერთ?",footerSubtitle:"საერთაშორისო B2B სავაჭრო პლატფორმა"
 },
-
 ru:{
 navHome:"ГЛАВНАЯ",navAbout:"О НАС",navPortfolio:"ПРОДУКЦИЯ",
 navPartners:"ПАРТНЁРЫ",navMarkets:"РЫНКИ",
@@ -1769,20 +1856,17 @@ eyebrow:"КОММЕРЧЕСКАЯ ИНИЦИАТИВА CHARGALI LEGACY",
 heroSubtitle:"МЕЖДУНАРОДНАЯ B2B ТОРГОВАЯ ПЛАТФОРМА",
 heroText:"Объединяем избранных грузинских производителей вина и алкогольных напитков с международными импортёрами, дистрибьюторами и стратегическими коммерческими партнёрами.",
 heroButton:"ПАРТНЁРСТВО",heroButton2:"НАША КОНЦЕПЦИЯ",
-aboutKicker:"НАШЕ ПОЗИЦИОНИРОВАНИЕ",
-aboutTitle:"Грузинская продукция. Международные возможности.",
+aboutKicker:"НАШЕ ПОЗИЦИОНИРОВАНИЕ",aboutTitle:"Грузинская продукция. Международные возможности.",
 aboutText:"CHARGALI SELECT — международная коммерческая B2B-инициатива, объединяющая избранных грузинских производителей вина и алкогольных напитков с международными покупателями, импортёрами, дистрибьюторами и деловыми партнёрами.",
 aboutText2:"Наша цель — содействовать торговым отношениям, изучать возможности дистрибуции и развивать долгосрочное коммерческое сотрудничество на международных рынках.",
-portfolioKicker:"НАШЕ ПОРТФОЛИО",
-portfolioTitle:"Грузинские вина и напитки премиум-класса",
+portfolioKicker:"НАШЕ ПОРТФОЛИО",portfolioTitle:"Грузинские вина и напитки премиум-класса",
 portfolioText:"Отобранный портфель характерной грузинской продукции для международных торговых возможностей.",
 wineTitle:"Грузинское вино премиум-класса",wineText:"Избранные вина из винодельческих регионов Грузии от проверенных производителей.",
 brandyTitle:"Грузинский бренди",brandyText:"Качественный грузинский бренди и избранные крепкие напитки премиум-класса.",
 chachaTitle:"Грузинская чача",chachaText:"Традиционная грузинская чача от избранных производителей.",
 spiritsTitle:"Избранные грузинские напитки",spiritsText:"Подборка грузинских алкогольных напитков от надёжных производителей.",
 portfolioNote:"Наличие продукции, спецификации и коммерческие условия согласовываются с производителями индивидуально.",
-partnersKicker:"НАША ДЕЛОВАЯ СЕТЬ",
-partnersTitle:"Связываем производителей и международных покупателей",
+partnersKicker:"НАША ДЕЛОВАЯ СЕТЬ",partnersTitle:"Связываем производителей и международных покупателей",
 buyersTitle:"Международные покупатели",buyersIntro:"Мы открыты к запросам от:",
 buyer1:"Международных импортёров",buyer2:"Лицензированных дистрибьюторов и оптовиков",buyer3:"Специализированных сетей вина и крепких напитков",buyer4:"Компаний сектора HoReCa и напитков",buyer5:"Стратегических коммерческих партнёров",
 producersTitle:"Грузинские производители",producersIntro:"Мы заинтересованы в сотрудничестве с:",
@@ -1797,8 +1881,7 @@ marketsText:"Наш коммерческий фокус охватывает т�
 africa:"Африка",africaText:"Выстраиваем деловые связи и изучаем торговые возможности на рынках Африки.",
 middleEast:"Ближний Восток",middleEastText:"Развиваем отношения с международными покупателями и коммерческими партнёрами.",
 asia:"Азия",asiaText:"Ищем новые каналы дистрибуции и международные бизнес-возможности.",
-legacyKicker:"ЗА ПРЕДЕЛАМИ МЕЖДУНАРОДНОЙ ТОРГОВЛИ",
-legacyTitle:"Откройте более широкое видение Chargali Legacy",
+legacyKicker:"ЗА ПРЕДЕЛАМИ МЕЖДУНАРОДНОЙ ТОРГОВЛИ",legacyTitle:"Откройте более широкое видение Chargali Legacy",
 legacyText1:"CHARGALI SELECT является частью более широкого бизнес-видения Chargali Legacy — грузинской инициативы развития с международными амбициями.",
 legacyText2:"Помимо коммерческой торговли, Chargali Legacy развивает долгосрочную концепцию горного гостеприимства, велнеса и экотуризма в регионе Пшави в Грузии, в горах Кавказа.",
 legacyText3:"Мы открыты к обсуждениям с международными инвесторами, гостиничными группами, туроператорами и стратегическими партнёрами, заинтересованными в проектах развития и инвестиций в Грузии.",
@@ -1806,11 +1889,12 @@ legacyButton:"ИНВЕСТИЦИОННЫЕ ВОЗМОЖНОСТИ",legacyButton2
 postsKicker:"НОВОСТИ И ОБНОВЛЕНИЯ",postsTitle:"Новые посты и объявления",
 postsText:"Публикуйте торговые новости, обновления портфеля, обзоры рынков или объявления о партнёрстве.",
 feedBadge:"Unified Feed Stand-By · 6h Cycle",
-feedSyncBtn:"განახლება (6h Sync)",
-feedLastSync:"ბოლო სინქრონიზაცია: ",
-feedNextCycle:"შემდეგი 6h ციკლი: ",
-feedStandbyTitle:"ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.",
-feedStandbyBody:"სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.",
+feedSyncBtn:"Обновить ленту (6h Sync)",
+feedLastSync:"Последняя синхронизация: ",
+feedNextCycle:"Следующий 6h цикл: ",
+feedApprovedCount:"Одобрено записей: ",
+feedStandbyTitle:"Approved Feed Empty",
+feedStandbyBody:"Одобренные публикации 6-часового серверного канала (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC и профильные ведомства) появятся здесь после публикации.",
 feedStandbyCats:"Categories: A. Global Economy & Business · B. Tourism & Travel · C. East Africa & Georgia",
 postFormTitle:"Создать новый пост",postCategoryLabel:"Категория",postTitleLabel:"Заголовок поста",
 postContentLabel:"Текст поста",postSubmit:"ОПУБЛИКОВАТЬ ПОСТ →",postDelete:"Удалить",
@@ -1820,7 +1904,6 @@ nameLabel:"Имя и фамилия",companyLabel:"Компания",emailLabel:
 interestLabel:"Сфера интересов",messageLabel:"Ваше сообщение",submit:"ОТПРАВИТЬ ЗАПРОС →",
 emailDirect:"Предпочитаете прямую почту?",footerSubtitle:"Международная B2B торговая платформа"
 },
-
 ar:{
 navHome:"الرئيسية",navAbout:"عن المنصة",navPortfolio:"المحفظة",
 navPartners:"الشركاء",navMarkets:"الأسواق",
@@ -1829,20 +1912,17 @@ eyebrow:"مبادرة تجارية تابعة لتشارغالي ليغاسي",
 heroSubtitle:"منصة تجارة دولية للأعمال B2B",
 heroText:"ربط منتجين مختارين للنبيذ والمشروبات الروحية الجورجية بالمستوردين والموزعين والشركاء التجاريين الاستراتيجيين في الأسواق العالمية.",
 heroButton:"استكشف الشراكة",heroButton2:"اكتشف رؤيتنا",
-aboutKicker:"تموضعنا التجاري",
-aboutTitle:"منتجات جورجية. فرص دولية.",
+aboutKicker:"تموضعنا التجاري",aboutTitle:"منتجات جورجية. فرص دولية.",
 aboutText:"CHARGALI SELECT هي مبادرة تجارية دولية بنظام B2B تهدف إلى ربط منتجين مختارين للنبيذ والمشروبات الروحية الجورجية بالمشترين والموزعين وتجار الجملة والشركاء التجاريين المؤهلين.",
 aboutText2:"نسعى إلى تسهيل العلاقات التجارية واستكشاف فرص التوزيع وتطوير تعاون تجاري طويل الأمد في الأسواق الدولية.",
-portfolioKicker:"محفظتنا",
-portfolioTitle:"نبيذ ومشروبات روحية جورجية فاخرة",
+portfolioKicker:"محفظتنا",portfolioTitle:"نبيذ ومشروبات روحية جورجية فاخرة",
 portfolioText:"مجموعة مختارة من المنتجات الجورجية المميزة لفرص التجارة الدولية.",
 wineTitle:"نبيذ جورجي فاخر",wineText:"نبيذ مختار من مناطق زراعة الكروم في جورجيا ومنتجين معتمدين.",
 brandyTitle:"براندي جورجي",brandyText:"براندي جورجي عالي الجودة ومشروبات روحية مختارة.",
 chachaTitle:"تشاتشا جورجية",chachaText:"تشاتشا جورجية تقليدية من منتجين مختارين.",
 spiritsTitle:"مشروبات روحية جورجية مختارة",spiritsText:"تشكيلة من المشروبات الجورجية من مصنعين معتمدين.",
 portfolioNote:"يتم تأكيد توفر المنتجات والمواصفات والشروط التجارية مع المنتجين بشكل فردي.",
-partnersKicker:"شبكة أعمالنا",
-partnersTitle:"ربط المنتجين بالمشترين الدوليين",
+partnersKicker:"شبكة أعمالنا",partnersTitle:"ربط المنتجين بالمشترين الدوليين",
 buyersTitle:"المشترون الدوليون",buyersIntro:"نرحب بالاستفسارات من:",
 buyer1:"المستوردين الدوليين",buyer2:"الموزعين وتجار الجملة المرخصين",buyer3:"متاجر النبيذ والمشروبات الفاخرة",buyer4:"شركات الضيافة والمشروبات",buyer5:"الشركاء التجاريين الاستراتيجيين",
 producersTitle:"المنتجون الجورجيون",producersIntro:"نسعى للتعاون مع:",
@@ -1857,8 +1937,7 @@ marketsText:"تمتد رؤيتنا التجارية عبر ثلاث مناطق �
 africa:"أفريقيا",africaText:"بناء الروابط التجارية واستكشاف فرص التبادل التجاري في الأسواق الأفريقية.",
 middleEast:"الشرق الأوسط",middleEastText:"تطوير العلاقات مع المشترين الدوليين والشركاء التجاريين.",
 asia:"آسيا",asiaText:"استكشاف قنوات توزيع جديدة وفرص أعمال دولية.",
-legacyKicker:"ما وراء التجارة الدولية",
-legacyTitle:"اكتشف الرؤية الأوسع لتشارغالي ليغاسي",
+legacyKicker:"ما وراء التجارة الدولية",legacyTitle:"اكتشف الرؤية الأوسع لتشارغالي ليغاسي",
 legacyText1:"تُعد CHARGALI SELECT جزءًا من الرؤية التجارية الأوسع لتشارغالي ليغاسي، وهي مبادرة تنموية جورجية ذات طموحات دولية.",
 legacyText2:"إلى جانب التجارة، تطوّر تشارغالي ليغاسي مفهومًا طويل الأمد للضيافة الجبلية والعافية والسياحة البيئية في منطقة بشافي بجورجيا ضمن جبال القوقاز.",
 legacyText3:"نرحب بالنقاش مع المستثمرين الدوليين ومجموعات الضيافة ومشغلي السياحة والشركاء الاستراتيجيين المهتمين بفرص التطوير والاستثمار في جورجيا.",
@@ -1866,11 +1945,12 @@ legacyButton:"استكشف الفرص الاستثمارية",legacyButton2:"ن�
 postsKicker:"التحديثات والأخبار",postsTitle:"أحدث المنشورات والإعلانات",
 postsText:"انشر تحديثات التجارة أو أبرز منتجات المحفظة أو أخبار الأسواق أو إعلانات الشراكة.",
 feedBadge:"Unified Feed Stand-By · 6h Cycle",
-feedSyncBtn:"განახლება (6h Sync)",
-feedLastSync:"ბოლო სინქრონიზაცია: ",
-feedNextCycle:"შემდეგი 6h ციკლი: ",
-feedStandbyTitle:"ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.",
-feedStandbyBody:"სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.",
+feedSyncBtn:"تحديث الخلاصة (6h Sync)",
+feedLastSync:"آخر مزامنة ناجحة: ",
+feedNextCycle:"الدورة التالية (6 ساعات): ",
+feedApprovedCount:"العناصر المعتمدة: ",
+feedStandbyTitle:"Approved Feed Empty",
+feedStandbyBody:"ستظهر هنا المنشورات المعتمدة من قناة الخادم كل 6 ساعات بعد نشرها.",
 feedStandbyCats:"Categories: A. Global Economy & Business · B. Tourism & Travel · C. East Africa & Georgia",
 postFormTitle:"إنشاء منشور جديد",postCategoryLabel:"الفئة",postTitleLabel:"عنوان المنشور",
 postContentLabel:"محتوى المنشور",postSubmit:"نشر المنشور ←",postDelete:"حذف",
@@ -1880,7 +1960,6 @@ nameLabel:"الاسم الكامل",companyLabel:"الشركة",emailLabel:"ال
 interestLabel:"مجال الاهتمام",messageLabel:"رسالتك",submit:"إرسال استفسار تجاري ←",
 emailDirect:"تفضل البريد المباشر؟",footerSubtitle:"منصة تجارة دولية للأعمال B2B"
 }
-
 };
 
 const buttons=document.querySelectorAll(".languages button");
@@ -1889,9 +1968,16 @@ const navigation=document.getElementById("navigation");
 const postsFeed=document.getElementById("postsFeed");
 const postForm=document.getElementById("postForm");
 const feedSyncBtn=document.getElementById("feedSyncBtn");
+const feedAlert=document.getElementById("feedAlert");
+const feedEmptyBox=document.getElementById("feedEmptyBox");
+const feedEmptyTitle=document.getElementById("feedEmptyTitle");
+const approvedFeedGrid=document.getElementById("approvedFeedGrid");
 const POSTS_STORAGE_KEY="chargaliSelectPosts";
 
 let currentLang=localStorage.getItem("chargaliLang")||"en";
+let activeFeedCategory="all";
+let lastValidFeed=null;
+let feedState="standby"; // standby | live | empty | unavailable
 
 const defaultPosts=[
  {
@@ -1903,56 +1989,153 @@ const defaultPosts=[
  }
 ];
 
-function formatClock12(dateObj){
- const h=dateObj.getHours();
- const m=String(dateObj.getMinutes()).padStart(2,"0");
- const period=h>=12?"PM":"AM";
- const h12=String(h%12||12).padStart(2,"0");
- return `${h12}:${m} ${period}`;
-}
-
-function loadFeedCycle(){
+function isSafeHttpUrl(url){
+ if(typeof url!=="string")return false;
  try{
-  const raw=localStorage.getItem(FEED_CACHE_KEY);
-  if(raw){
-   const parsed=JSON.parse(raw);
-   if(parsed&&typeof parsed.lastSync==="number")return parsed;
-  }
- }catch(err){}
- const now=Date.now();
- return {lastSync:now};
-}
-
-function saveFeedCycle(lastSync){
- try{
-  localStorage.setItem(FEED_CACHE_KEY,JSON.stringify({lastSync}));
- }catch(err){}
-}
-
-function updateFeedSyncStatus(lastSync){
- const dict=translations[currentLang]||translations.en;
- const el=document.getElementById("feedSyncStatus");
- if(!el)return;
- const stamp=lastSync||Date.now();
- const lastStr=formatClock12(new Date(stamp));
- const nextStr=formatClock12(new Date(stamp+SIX_HOURS_MS));
- el.innerHTML=`${dict.feedLastSync}${lastStr} · ${dict.feedNextCycle}<br>${nextStr}`;
-}
-
-function triggerSixHourSync(force){
- const state=loadFeedCycle();
- const now=Date.now();
- if(force||!state.lastSync||(now-state.lastSync>=SIX_HOURS_MS)){
-  saveFeedCycle(now);
-  updateFeedSyncStatus(now);
- }else{
-  updateFeedSyncStatus(state.lastSync);
+  const parsed=new URL(url.trim());
+  return parsed.protocol==="https:"||parsed.protocol==="http:";
+ }catch(_){
+  return false;
  }
 }
 
-feedSyncBtn.addEventListener("click",()=>{
- triggerSixHourSync(true);
+function formatUtc(iso){
+ if(!iso)return "—";
+ const d=new Date(iso);
+ if(Number.isNaN(d.getTime()))return "—";
+ return d.toISOString().replace("T"," ").replace(/\.\d{3}Z$/," UTC");
+}
+
+function computeNextCycleUtc(lastIso,intervalHours){
+ if(!lastIso)return "—";
+ const base=new Date(lastIso).getTime();
+ if(Number.isNaN(base))return "—";
+ const cycleMs=(Number(intervalHours)||6)*60*60*1000;
+ const now=Date.now();
+ let next=base+cycleMs;
+ while(next<=now)next+=cycleMs;
+ return formatUtc(new Date(next).toISOString());
+}
+
+function updateFeedTelemetry(){
+ const dict=translations[currentLang]||translations.en;
+ const badge=document.getElementById("feedBadge");
+ const statusEl=document.getElementById("feedSyncStatus");
+ if(!statusEl)return;
+
+ const lastIso=lastValidFeed&&lastValidFeed.last_successful_sync_utc?lastValidFeed.last_successful_sync_utc:"";
+ const intervalHours=lastValidFeed&&lastValidFeed.interval_hours?lastValidFeed.interval_hours:6;
+ const approvedCount=lastValidFeed&&Array.isArray(lastValidFeed.items)
+  ?lastValidFeed.items.filter(i=>i&&i.status==="approved"&&isSafeHttpUrl(i.source_url)).length
+  :0;
+
+ if(badge){
+  if(feedState==="unavailable")badge.textContent="Feed Unavailable";
+  else if(feedState==="empty")badge.textContent="Approved Feed Empty";
+  else if(feedState==="live")badge.textContent="Unified Feed Live · 6h Cycle";
+  else badge.textContent=dict.feedBadge;
+ }
+
+ statusEl.textContent=
+  `${dict.feedLastSync}${formatUtc(lastIso)} · ${dict.feedNextCycle}${computeNextCycleUtc(lastIso,intervalHours)} · ${dict.feedApprovedCount}${approvedCount}`;
+}
+
+function renderApprovedFeed(){
+ const dict=translations[currentLang]||translations.en;
+ approvedFeedGrid.replaceChildren();
+
+ const rawItems=lastValidFeed&&Array.isArray(lastValidFeed.items)?lastValidFeed.items:[];
+ const approved=rawItems.filter(it=>it&&it.status==="approved"&&isSafeHttpUrl(it.source_url));
+ const filtered=activeFeedCategory==="all"
+  ?approved
+  :approved.filter(it=>String(it.category||"").toLowerCase()===activeFeedCategory);
+
+ if(filtered.length===0){
+  feedEmptyBox.hidden=false;
+  feedEmptyTitle.textContent=
+   feedState==="unavailable"&&approved.length===0
+    ?"Feed Unavailable"
+    :dict.feedStandbyTitle;
+  return;
+ }
+
+ feedEmptyBox.hidden=true;
+
+ filtered.forEach(item=>{
+  const card=document.createElement("article");
+  card.className="approved-card";
+
+  const meta=document.createElement("div");
+  meta.className="approved-meta";
+
+  const cat=document.createElement("span");
+  cat.className="post-tag";
+  cat.textContent=String(item.category||"economy");
+
+  const src=document.createElement("span");
+  src.textContent=String(item.source_name||"");
+
+  const dateEl=document.createElement("span");
+  dateEl.textContent=formatUtc(item.published_at);
+
+  meta.append(cat,src,dateEl);
+
+  const title=document.createElement("h4");
+  title.textContent=String(item.title||"");
+
+  const summary=document.createElement("p");
+  summary.textContent=String(item.summary||"");
+
+  const link=document.createElement("a");
+  link.className="approved-link";
+  link.href=item.source_url;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  link.textContent="Original Article ↗";
+
+  card.append(meta,title,summary,link);
+  approvedFeedGrid.appendChild(card);
+ });
+}
+
+async function fetchIndependentFeed(){
+ feedSyncBtn.disabled=true;
+ try{
+  const res=await fetch(FEED_ENDPOINT,{cache:"no-store",headers:{Accept:"application/json"}});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const data=await res.json();
+  if(!data||typeof data!=="object"||!Array.isArray(data.items)){
+   throw new Error("Invalid feed schema");
+  }
+
+  lastValidFeed=data;
+  const approvedCount=data.items.filter(i=>i&&i.status==="approved"&&isSafeHttpUrl(i.source_url)).length;
+  feedState=approvedCount>0?"live":"empty";
+  feedAlert.hidden=true;
+  feedAlert.textContent="";
+ }catch(err){
+  const hadPrevious=Boolean(lastValidFeed&&Array.isArray(lastValidFeed.items)&&lastValidFeed.items.length>0);
+  feedState="unavailable";
+  feedAlert.hidden=false;
+  feedAlert.textContent=
+   `Feed Unavailable (${err&&err.message?err.message:"Fetch failed"}). ` +
+   (hadPrevious?"Last valid approved feed preserved.":"No synthetic articles are generated.");
+ }finally{
+  feedSyncBtn.disabled=false;
+  updateFeedTelemetry();
+  renderApprovedFeed();
+ }
+}
+
+document.querySelectorAll(".feed-filter-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  activeFeedCategory=btn.dataset.feedCat||"all";
+  document.querySelectorAll(".feed-filter-btn").forEach(b=>b.classList.toggle("active",b===btn));
+  renderApprovedFeed();
+ });
 });
+
+feedSyncBtn.addEventListener("click",fetchIndependentFeed);
 
 function loadPosts(){
  try{
@@ -2060,7 +2243,8 @@ function setLanguage(lang){
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  localStorage.setItem("chargaliLang",lang);
- updateFeedSyncStatus(loadFeedCycle().lastSync);
+ updateFeedTelemetry();
+ renderApprovedFeed();
  renderPosts();
 }
 
@@ -2100,8 +2284,7 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
 document.getElementById("year").textContent=new Date().getFullYear();
 
 setLanguage(currentLang);
-triggerSixHourSync(false);
-setInterval(()=>triggerSixHourSync(false),SIX_HOURS_MS);
+fetchIndependentFeed();
 
 })();
 </script>
