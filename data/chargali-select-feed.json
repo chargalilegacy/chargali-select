@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "channel": "chargali-select",
+  "status": "empty",
+  "last_successful_sync_utc": null,
+  "last_failed_sync_utc": null,
+  "last_failure_reason": null,
+  "interval_hours": 6,
+  "editorial_policy": "approved_only",
+  "approved_count": 0,
+  "items": []
+}
